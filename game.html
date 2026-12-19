@@ -32,12 +32,16 @@
         <div id="monster" onclick="attack()">👾</div>
         <p id="msg" style="color:gray; height:20px;">Tap the monster!</p>
         <button id="claimBtn" class="btn" onclick="claimRewards()" style="display:none;">Claim 10 ADVC Now!</button>
+        <p style="font-size:11px; color:#888; margin-top:10px;">※ 보상 청구(claimReward)는 아직 컨트랙트에 구현되어 있지 않아 현재는 지갑 연결·잔액 확인만 동작합니다.</p>
     </div>
 
     <script>
-        // ★ 왕자님의 진짜 기계 주소 ★
-        const contractAddress = "0x4F5dF89Ff0b4a45F6e5507834B42E503e79761dd2CC218Cb5A"; 
-        const abi = ["function claimReward() public"];
+        // ADVC 토큰 컨트랙트 주소 (Polygon, EIP-55 체크섬 검증됨 — index.html 의 tokenAddress 와 동일)
+        // 이전 값은 50자리(비정상 길이)여서 ethers.Contract 생성이 실패했다.
+        const contractAddress = "0x5b41e1f16507834B42E503e79761dd2CC218Cb5A";
+        // human-readable ABI 에는 가시성 키워드(public)를 쓰지 않는다.
+        // 참고: 배포된 컨트랙트에는 아직 claimReward() 가 구현되어 있지 않아 호출은 revert 된다.
+        const abi = ["function claimReward()"];
 
         let hp = 100;
         let score = 0;

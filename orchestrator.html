@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="gold">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADVC War Room — Zero-Server Orchestrator</title>
+  <meta name="description" content="ADVC Orchestrator War Room — a 100% client-side, zero-server command deck on Polygon PoS: live on-chain telemetry, wallet balance lookup, daily mission engine, and a VIP client self-customize studio.">
+  <meta name="theme-color" content="#040807">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ADVC Orchestrator War Room — Zero-Server Command Deck">
+  <meta property="og:description" content="Live ADVC telemetry, wallet lookup, daily missions, and a VIP self-customize studio — 100% in your browser, no server, no CDN.">
+  <meta property="og:url" content="https://dydgkrrhf1234567890-alt.github.io/AdventureV-Platform/orchestrator.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306100d'/%3E%3Ctext x='32' y='47' font-size='44' text-anchor='middle' fill='%23d4af37' font-family='Georgia,serif'%3E%CE%A9%3C/text%3E%3C/svg%3E">
+  <style>
+    /* ============ Accent themes (Self-Customize Studio) ============ */
+    html[data-accent="gold"]{
+      --accent:#d4af37;--accent-2:#f3dd9a;--accent-3:#b8892c;--accent-rgb:212,175,55;
+      --accent-ink:#0b140f;--btn-top:#f5de96;--btn-bottom:#b8892c;
+      --line:rgba(212,175,55,.22);--line-2:rgba(212,175,55,.13);--line-strong:rgba(212,175,55,.50);
+    }
+    html[data-accent="emerald"]{
+      --accent:#1fb98a;--accent-2:#8ff5d2;--accent-3:#0f7a5c;--accent-rgb:31,185,138;
+      --accent-ink:#03150f;--btn-top:#7df0cb;--btn-bottom:#128466;
+      --line:rgba(31,185,138,.26);--line-2:rgba(31,185,138,.14);--line-strong:rgba(31,185,138,.55);
+    }
+    html[data-accent="royal"]{
+      --accent:#3f7bff;--accent-2:#a9c4ff;--accent-3:#2447a8;--accent-rgb:63,123,255;
+      --accent-ink:#ffffff;--btn-top:#5c8fff;--btn-bottom:#2a4cc0;
+      --line:rgba(63,123,255,.28);--line-2:rgba(63,123,255,.14);--line-strong:rgba(63,123,255,.58);
+    }
+    html[data-accent="crimson"]{
+      --accent:#d63a4e;--accent-2:#ffa3ae;--accent-3:#8f1f2e;--accent-rgb:214,58,78;
+      --accent-ink:#ffffff;--btn-top:#e25466;--btn-bottom:#9c2132;
+      --line:rgba(214,58,78,.28);--line-2:rgba(214,58,78,.14);--line-strong:rgba(214,58,78,.58);
+    }
+
+    :root{
+      --bg:#040807;
+      --bg-2:#06100d;
+      --panel:rgba(11,27,22,.78);
+      --panel-2:rgba(6,15,12,.86);
+      --emerald:#1fb98a;
+      --emerald-2:#2bd3a0;
+      --emerald-deep:#0a3b2e;
+      --text:#eef3ef;
+      --muted:#9db0a8;
+      --muted-2:#76897f;
+      --radius:20px;
+      --max:1180px;
+      --font-display:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+      --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif;
+      --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"Courier New",monospace;
+    }
+    *{box-sizing:border-box}
+    [hidden]{display:none !important}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{
+      margin:0;background:var(--bg);color:var(--text);
+      font-family:var(--font-body);font-size:16px;line-height:1.65;
+      -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    }
+    body::before{
+      content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+      background:
+        radial-gradient(900px 540px at 82% -8%, rgba(31,185,138,.15), transparent 62%),
+        radial-gradient(760px 500px at 10% 4%, rgba(var(--accent-rgb),.13), transparent 60%),
+        radial-gradient(1100px 760px at 50% 112%, rgba(10,59,46,.55), transparent 66%),
+        linear-gradient(180deg,#040807 0%,#06100d 42%,#040807 100%);
+      transition:background .4s;
+    }
+    body::after{
+      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.28;
+      background-image:
+        linear-gradient(rgba(var(--accent-rgb),.055) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(var(--accent-rgb),.045) 1px,transparent 1px);
+      background-size:96px 96px;
+      -webkit-mask-image:radial-gradient(ellipse at 50% 24%,#000 0%,transparent 74%);
+      mask-image:radial-gradient(ellipse at 50% 24%,#000 0%,transparent 74%);
+    }
+    ::selection{background:rgba(31,185,138,.35);color:#fff}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--emerald-2);outline-offset:3px;border-radius:8px}
+    .skip{
+      position:absolute;left:-9999px;top:10px;z-index:200;padding:10px 16px;border-radius:10px;
+      background:var(--accent-2);color:var(--accent-ink);font-weight:700;text-decoration:none;
+    }
+    .skip:focus{left:14px}
+    .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .accent-text{
+      background:linear-gradient(180deg,#ffffff 0%,var(--accent-2) 30%,var(--accent) 68%,var(--accent-2) 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      -webkit-text-fill-color:transparent;
+    }
+
+    /* ============ Header ============ */
+    .site-header{
+      position:sticky;top:0;z-index:60;
+      background:rgba(4,8,7,.84);
+      -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(var(--accent-rgb),.18);
+    }
+    .header-inner{display:flex;align-items:center;gap:14px;min-height:70px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:1 1 auto;min-width:0}
+    .brand .emblem{width:34px;height:34px;flex:none;color:var(--accent-2);filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),.3))}
+    .brand-text{display:flex;flex-direction:column;line-height:1.14;min-width:0}
+    .brand-text strong{
+      font-family:var(--font-display);font-size:1.02rem;letter-spacing:.1em;color:var(--accent-2);font-weight:600;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px;text-transform:uppercase;
+    }
+    .brand-text .brand-sub{
+      font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap;
+      overflow:hidden;text-overflow:ellipsis;
+    }
+    .war-badge{
+      display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+      border:1px solid rgba(31,185,138,.38);background:rgba(31,185,138,.08);color:#bfe9d8;
+      font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;flex:none;
+    }
+    .war-badge .wdot{width:6px;height:6px;border-radius:50%;background:var(--emerald-2);box-shadow:0 0 0 3px rgba(43,211,160,.16);animation:pulse 2.4s ease-in-out infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(43,211,160,.18)}50%{box-shadow:0 0 0 7px rgba(43,211,160,.06)}}
+    .header-actions{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+    .lang-toggle{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(255,255,255,.025)}
+    .lang-btn{
+      appearance:none;background:transparent;border:0;color:var(--muted);cursor:pointer;
+      font-family:var(--font-body);font-weight:700;font-size:.68rem;letter-spacing:.12em;
+      padding:7px 11px;border-radius:999px;line-height:1;transition:background .2s,color .2s;
+    }
+    .lang-btn[aria-pressed="true"]{background:linear-gradient(180deg,var(--btn-top),var(--btn-bottom));color:var(--accent-ink);box-shadow:0 2px 10px rgba(var(--accent-rgb),.3)}
+    .lang-btn:not([aria-pressed="true"]):hover{color:var(--accent-2)}
+    .hub-short{display:none}
+
+    /* ============ Buttons ============ */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:12px 21px;border-radius:999px;text-decoration:none;cursor:pointer;
+      font-family:var(--font-body);font-weight:700;font-size:.82rem;letter-spacing:.05em;line-height:1.25;
+      border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s,color .2s;
+      text-align:center;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:translateY(0)}
+    .btn:disabled{opacity:.55;cursor:wait;transform:none}
+    .btn-sm{padding:8px 14px;font-size:.72rem}
+    .btn-gold{
+      background:linear-gradient(180deg,var(--btn-top) 0%,var(--btn-bottom) 100%);
+      color:var(--accent-ink);box-shadow:0 10px 28px rgba(var(--accent-rgb),.24);
+    }
+    .btn-gold:hover{box-shadow:0 14px 36px rgba(var(--accent-rgb),.38)}
+    .btn-outline{background:rgba(31,185,138,.08);border-color:rgba(31,185,138,.55);color:#c5f7e6}
+    .btn-outline:hover{background:rgba(31,185,138,.16);border-color:var(--emerald-2)}
+    .btn-ghost{background:rgba(255,255,255,.02);border-color:var(--line);color:var(--accent-2)}
+    .btn-ghost:hover{border-color:var(--line-strong);background:rgba(var(--accent-rgb),.07)}
+    .btn-ghost.armed{border-color:rgba(214,58,78,.65);color:#ffb7c0;background:rgba(214,58,78,.1)}
+
+    /* ============ Hero ============ */
+    .hero{position:relative;padding:58px 0 16px;overflow:hidden}
+    .hero::before{
+      content:"";position:absolute;left:50%;top:-240px;width:900px;height:600px;transform:translateX(-50%);
+      background:radial-gradient(closest-side,rgba(var(--accent-rgb),.16),rgba(31,185,138,.07) 52%,transparent 74%);
+      filter:blur(10px);pointer-events:none;
+    }
+    .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:30px;align-items:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;
+      font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#bfe9d8;
+      border:1px solid rgba(31,185,138,.38);background:rgba(31,185,138,.09);
+      padding:7px 14px;border-radius:999px;line-height:1.4;
+    }
+    .eyebrow .dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--emerald-2);box-shadow:0 0 0 4px rgba(43,211,160,.18)}
+    .hero h1{
+      font-family:var(--font-display);font-weight:500;margin:0;
+      font-size:clamp(2.1rem,5.4vw,3.6rem);line-height:1.06;letter-spacing:.01em;
+      overflow-wrap:anywhere;text-wrap:balance;
+    }
+    .hero-sub{color:var(--muted);max-width:680px;margin:16px 0 0;font-size:clamp(.93rem,1.5vw,1.05rem);line-height:1.75;overflow-wrap:anywhere}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .chip{
+      display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;
+      font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:#e8d9ae;
+      border:1px solid var(--line);background:rgba(255,255,255,.025);line-height:1.3;
+    }
+    .chip.emerald{color:#c5f7e6;border-color:rgba(31,185,138,.42);background:rgba(31,185,138,.08)}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .crest{position:relative;width:200px;height:200px;margin:0 auto;flex:none}
+    .crest .ring{position:absolute;border-radius:50%;pointer-events:none}
+    .crest .r1{inset:0;border:1px solid rgba(var(--accent-rgb),.4)}
+    .crest .r2{inset:15px;border:1px dashed rgba(31,185,138,.42);animation:spin 46s linear infinite}
+    .crest .r3{inset:30px;border:1px solid rgba(var(--accent-rgb),.55)}
+    .crest .emblem{position:absolute;inset:48px;width:calc(100% - 96px);height:calc(100% - 96px);color:var(--accent-2);filter:drop-shadow(0 0 22px rgba(var(--accent-rgb),.4))}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .crest-cap{
+      position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);
+      padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:#06100d;
+      font-size:.54rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-2);white-space:nowrap;
+    }
+
+    /* ============ Sections & modules ============ */
+    .section{padding:52px 0 0;scroll-margin-top:86px}
+    .sec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+    .sec-num{font-family:var(--font-display);color:var(--accent);font-size:.86rem;letter-spacing:.3em;flex:none}
+    .sec-title{font-family:var(--font-display);font-weight:500;margin:0;font-size:clamp(1.5rem,3.1vw,2.15rem);letter-spacing:.01em;line-height:1.2;overflow-wrap:anywhere}
+    .rule{height:1px;background:linear-gradient(90deg,rgba(var(--accent-rgb),.6),rgba(var(--accent-rgb),.08) 55%,transparent);margin:12px 0 16px}
+    .sec-lead{color:var(--muted);max-width:780px;margin:0 0 18px;font-size:.94rem;line-height:1.75}
+    .module{
+      position:relative;border:1px solid var(--line);border-radius:var(--radius);
+      background:linear-gradient(180deg,rgba(12,28,23,.80),rgba(6,14,12,.90));
+      box-shadow:0 22px 54px rgba(0,0,0,.36);
+      padding:24px 26px 24px;overflow:hidden;min-width:0;
+    }
+    .module::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent-2),transparent);opacity:.7}
+    .mod-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .mod-num{font-family:var(--font-display);color:var(--accent);font-size:.8rem;letter-spacing:.28em;flex:none}
+    .mod-title{font-family:var(--font-display);font-weight:500;font-size:clamp(1.22rem,2.2vw,1.5rem);line-height:1.24;margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+    .mod-rule{height:1px;background:linear-gradient(90deg,rgba(var(--accent-rgb),.55),rgba(var(--accent-rgb),.07) 55%,transparent);margin:12px 0 14px}
+    .badge{
+      display:inline-flex;align-items:center;gap:7px;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+      color:#c5f7e6;background:rgba(31,185,138,.11);border:1px solid rgba(31,185,138,.42);
+      padding:5px 11px;border-radius:999px;line-height:1.3;white-space:nowrap;
+    }
+    .badge.gold{color:var(--accent-2);background:rgba(var(--accent-rgb),.09);border-color:var(--line-strong)}
+    .muted{color:var(--muted);font-size:.87rem;line-height:1.7;margin:0}
+
+    .status-chip{
+      display:inline-flex;align-items:center;gap:8px;margin-left:auto;
+      font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;
+      padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;line-height:1.3;
+    }
+    .status-chip .sdot{width:7px;height:7px;border-radius:50%;background:var(--muted-2);flex:none}
+    .status-chip.live{color:#c5f7e6;border-color:rgba(31,185,138,.55);background:rgba(31,185,138,.1)}
+    .status-chip.live .sdot{background:var(--emerald-2);box-shadow:0 0 0 4px rgba(43,211,160,.16);animation:pulse 2.4s ease-in-out infinite}
+    .status-chip.partial{color:var(--accent-2);border-color:var(--line-strong);background:rgba(var(--accent-rgb),.08)}
+    .status-chip.partial .sdot{background:var(--accent)}
+    .status-chip.offline{color:#ffb7c0;border-color:rgba(214,58,78,.5);background:rgba(214,58,78,.1)}
+    .status-chip.offline .sdot{background:#ff6b7d}
+    .status-chip.syncing .sdot{background:var(--accent-2);animation:pulse 1s ease-in-out infinite}
+
+    /* ============ Telemetry tiles ============ */
+    .stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:4px}
+    .stat{
+      border:1px solid var(--line-2);border-radius:16px;background:rgba(255,255,255,.02);
+      padding:15px 15px 13px;min-width:0;display:flex;flex-direction:column;gap:5px;position:relative;
+    }
+    .stat .sk{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);line-height:1.45}
+    .stat .sv{
+      font-family:var(--font-display);font-weight:600;font-size:clamp(1.02rem,2vw,1.38rem);color:var(--accent-2);
+      letter-spacing:.01em;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+    }
+    .stat .sv .unit{font-family:var(--font-body);font-size:.6em;font-weight:600;color:var(--muted);letter-spacing:.07em;white-space:nowrap}
+    .stat .ss{font-size:.66rem;color:var(--muted-2);line-height:1.5;overflow-wrap:anywhere}
+    .tile-link{color:var(--accent-2);text-decoration:none;border-bottom:1px dotted rgba(var(--accent-rgb),.55);white-space:nowrap}
+    .tile-link:hover{color:#fff}
+    .tele-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;font-size:.72rem;color:var(--muted)}
+    .tele-target{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+    .tele-target .tk{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);flex:none}
+    .tele-target code{font-family:var(--font-mono);font-size:.7rem;color:var(--accent-2);word-break:break-all}
+    .mini-copy{
+      appearance:none;cursor:pointer;font-family:var(--font-body);font-weight:700;font-size:.62rem;letter-spacing:.06em;
+      padding:4px 10px;border-radius:999px;line-height:1.25;white-space:nowrap;
+      border:1px solid var(--line-strong);background:rgba(var(--accent-rgb),.08);color:var(--accent-2);transition:background .2s,border-color .2s,color .2s;
+    }
+    .mini-copy:hover{background:rgba(var(--accent-rgb),.18)}
+    .mini-copy.copied{background:rgba(31,185,138,.18);border-color:rgba(31,185,138,.65);color:#c5f7e6}
+    .tele-meta .spacer{flex:1;min-width:4px}
+    .notice{
+      display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:13px 16px;
+      border:1px solid rgba(var(--accent-rgb),.34);border-radius:14px;
+      background:linear-gradient(180deg,rgba(var(--accent-rgb),.07),rgba(var(--accent-rgb),.03));
+      color:#e8dcb8;font-size:.79rem;line-height:1.6;
+    }
+    .notice .ico{flex:none;width:20px;height:20px;margin-top:2px}
+    .notice > span{min-width:0;flex:1;overflow-wrap:anywhere}
+
+    /* ============ Wallet lookup ============ */
+    .sub-divider{height:1px;background:rgba(255,255,255,.07);margin:22px 0 20px}
+    .wallet-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+    .wallet-head h3{font-family:var(--font-display);font-weight:500;font-size:clamp(1.1rem,2vw,1.3rem);margin:0;line-height:1.3}
+    .input{
+      width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+      background:rgba(255,255,255,.028);color:var(--text);font-family:var(--font-body);font-size:.88rem;line-height:1.45;
+      transition:border-color .2s,box-shadow .2s;
+    }
+    .input::placeholder{color:var(--muted-2);opacity:.85}
+    .input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14)}
+    .input.invalid{border-color:rgba(214,58,78,.7);box-shadow:0 0 0 3px rgba(214,58,78,.12)}
+    .input.mono{font-family:var(--font-mono);font-size:.76rem;letter-spacing:0}
+    .wallet-form{display:flex;gap:10px;margin-top:14px}
+    .wallet-form .input{flex:1;min-width:0}
+    .wallet-form .btn{flex:none}
+    .form-msg{min-height:1.15em;margin:10px 0 0;font-size:.78rem;color:var(--accent-2);line-height:1.5}
+    .form-msg.err{color:#ff9aa6}
+    .wallet-result{margin-top:12px;border:1px solid var(--line-2);border-radius:16px;background:rgba(255,255,255,.018);padding:16px}
+    .wr-addr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    .wr-addr code{font-family:var(--font-mono);font-size:.72rem;letter-spacing:0;text-transform:none;color:var(--accent-2);word-break:break-all;flex:1;min-width:0}
+    .wr-addr a{color:#8fe6c9;text-decoration:none;font-size:.7rem;letter-spacing:.02em;text-transform:none;border-bottom:1px dotted rgba(31,185,138,.5);white-space:nowrap}
+    .wr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .wr-tile{border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.02);min-width:0}
+    .wr-k{display:block;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;line-height:1.4}
+    .wr-v{display:block;font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.28}
+
+    /* ============ Missions & Studio duo ============ */
+    .duo-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start}
+    .duo-grid .module{scroll-margin-top:86px}
+    .progress-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:16px}
+    .progress-head .pk{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    #missionPct{font-family:var(--font-display);font-size:1.55rem;color:var(--accent-2);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+    .progress{height:12px;border-radius:999px;border:1px solid var(--line);background:#07110e;overflow:hidden;margin:9px 0 8px}
+    #progressFill{
+      display:block;height:100%;width:0%;border-radius:999px;
+      background:linear-gradient(90deg,var(--accent-3),var(--accent) 55%,var(--accent-2));
+      transition:width .4s cubic-bezier(.22,1,.36,1);
+    }
+    .progress-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.74rem;color:var(--muted)}
+    #missionVictory{color:#8fe6c9;font-weight:700;letter-spacing:.03em}
+    .mission-form{display:flex;gap:10px;margin-top:15px}
+    .mission-form .input{flex:1;min-width:0}
+    .mission-form .btn{flex:none}
+    .mission-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+    .mission-item{
+      display:flex;align-items:center;gap:10px;padding:10px 10px 10px 13px;
+      border:1px solid rgba(255,255,255,.07);border-radius:14px;background:rgba(255,255,255,.018);
+      transition:border-color .2s,background .2s;
+    }
+    .mission-item.done{border-color:rgba(31,185,138,.28);background:rgba(31,185,138,.055)}
+    .m-idx{font-family:var(--font-mono);font-size:.62rem;color:var(--accent);flex:none;opacity:.85;width:19px}
+    .m-main{display:flex;align-items:center;gap:11px;flex:1;min-width:0;cursor:pointer}
+    .m-check{
+      appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:6px;flex:none;margin:0;cursor:pointer;
+      border:1px solid var(--line-strong);background:rgba(255,255,255,.02);position:relative;
+      transition:background .2s,border-color .2s;
+    }
+    .m-check:hover{border-color:var(--accent)}
+    .m-check:checked{background:linear-gradient(180deg,var(--accent-2),var(--accent-3));border-color:var(--accent)}
+    .m-check:checked::after{
+      content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+      border-right:2px solid var(--accent-ink);border-bottom:2px solid var(--accent-ink);transform:rotate(40deg);
+    }
+    .m-text{flex:1;min-width:0;font-size:.87rem;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
+    .mission-item.done .m-text{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(var(--accent-rgb),.55)}
+    .del-btn{
+      appearance:none;background:transparent;border:1px solid transparent;color:var(--muted-2);
+      width:30px;height:30px;border-radius:9px;cursor:pointer;flex:none;font-size:1.1rem;line-height:1;
+      display:inline-flex;align-items:center;justify-content:center;transition:color .2s,border-color .2s,background .2s;
+    }
+    .del-btn:hover{color:#ff9aa6;border-color:rgba(214,58,78,.4);background:rgba(214,58,78,.08)}
+    .mission-empty{margin:14px 0 0;padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:.83rem;text-align:center}
+    .mission-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+    /* ============ Studio ============ */
+    .field{margin-top:14px}
+    .field > label{display:block;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;line-height:1.4}
+    .swatches{display:flex;flex-wrap:wrap;gap:8px}
+    .swatch{
+      appearance:none;display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;
+      border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);
+      font-family:var(--font-body);font-weight:700;font-size:.73rem;line-height:1;cursor:pointer;
+      transition:border-color .2s,color .2s,background .2s,transform .15s;
+    }
+    .swatch:hover{transform:translateY(-1px);color:var(--text)}
+    .swatch[aria-checked="true"]{border-color:var(--accent);color:var(--accent-2);background:rgba(var(--accent-rgb),.10);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.10)}
+    .sw-dot{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+    .sw-gold{background:linear-gradient(180deg,#f3dd9a,#b8892c)}
+    .sw-emerald{background:linear-gradient(180deg,#6ff0c8,#0f7a5c)}
+    .sw-royal{background:linear-gradient(180deg,#a9c4ff,#2447a8)}
+    .sw-crimson{background:linear-gradient(180deg,#ffa3ae,#8f1f2e)}
+    .field-hint{margin:8px 0 0;font-size:.72rem;color:var(--muted-2);line-height:1.5;overflow-wrap:anywhere}
+    .field-hint.err{color:#ff9aa6}
+    .studio-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .studio-actions .btn{flex:1 1 auto}
+    .studio-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
+    .studio-foot .btn{flex:1 1 auto}
+    .studio-msg{min-height:1.15em;margin:12px 0 0;font-size:.78rem;color:#8fe6c9;line-height:1.5}
+    .studio-msg.err{color:#ff9aa6}
+
+    /* ============ Footer ============ */
+    .site-footer{margin-top:84px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(6,16,13,.35),rgba(3,6,5,.96))}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding:48px 0 30px}
+    .footer-brand{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+    .footer-brand .emblem{width:32px;height:32px;flex:none;color:var(--accent-2)}
+    .footer-brand strong{font-family:var(--font-display);font-size:1rem;letter-spacing:.16em;color:var(--accent-2);font-weight:600;overflow-wrap:anywhere}
+    .footer-about{color:var(--muted);font-size:.83rem;line-height:1.75;max-width:430px;margin:0}
+    .footer-col h4{font-family:var(--font-display);font-weight:500;letter-spacing:.08em;margin:0 0 10px;color:var(--accent-2);font-size:.95rem}
+    .footer-col a{display:block;color:var(--muted);text-decoration:none;padding:4px 0;font-size:.81rem;word-break:break-word;transition:color .2s}
+    .footer-col a:hover{color:var(--accent-2)}
+    .disclaimer{border-top:1px solid rgba(255,255,255,.06);padding:20px 0 8px;margin:0;font-size:.71rem;color:var(--muted-2);line-height:1.8}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 30px;font-size:.7rem;color:#6f827b}
+    .motto{letter-spacing:.24em;font-size:.62rem;color:var(--accent-3);text-transform:uppercase;opacity:.9}
+
+    /* ============ Toast ============ */
+    .toast{
+      position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:120;
+      max-width:calc(100vw - 32px);padding:12px 18px;border-radius:999px;
+      border:1px solid var(--line-strong);background:rgba(6,16,13,.96);color:var(--accent-2);
+      font-size:.79rem;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.5);
+      opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center;
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    /* ============ Responsive ============ */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr}
+      .crest{display:none}
+      .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .duo-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+      .footer-about-col{grid-column:1 / -1}
+    }
+    @media (max-width:640px){
+      .wrap{padding:0 18px}
+      .section{padding-top:42px}
+      .hero{padding:40px 0 10px}
+      .hero h1{font-size:2.05rem}
+      .module{padding:20px 16px 20px;border-radius:18px}
+      .stat{padding:13px 12px 12px}
+      .stat .sv{font-size:1.04rem}
+      .wr-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr;gap:24px;padding:40px 0 24px}
+      .status-chip{margin-left:0}
+      .war-badge{display:none}
+      .hero-cta .btn{flex:1 1 100%}
+    }
+    @media (max-width:560px){
+      .hub-long{display:none}
+      .hub-short{display:inline}
+      .brand-text .brand-sub{display:none}
+      .brand-text strong{max-width:150px;font-size:.95rem}
+      .wallet-form{flex-direction:column}
+      .wallet-form .btn{width:100%}
+      .wr-addr a{width:100%}
+      .studio-actions .btn,.studio-foot .btn{flex:1 1 100%}
+    }
+    @media (max-width:460px){
+      .lang-btn{padding:7px 9px}
+      .header-actions{gap:7px}
+      .header-inner{gap:9px}
+      .brand .emblem{width:30px;height:30px}
+      .hero h1{font-size:1.85rem}
+      .mission-form{flex-direction:column}
+      .mission-form .btn{width:100%}
+      .chip{font-size:.6rem;padding:5px 10px}
+      .stat-grid{gap:9px}
+      .stat .sv{font-size:.99rem}
+      .stat .sk{font-size:.54rem}
+      .stat .ss{font-size:.62rem}
+    }
+    @media (max-width:360px){
+      .brand-text strong{max-width:108px}
+      .stat-grid{grid-template-columns:1fr}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none !important;transition:none !important}
+      html{scroll-behavior:auto}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- Shared Omega emblem -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="omega-symbol" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".85"/>
+        <path d="M20 46.5h8.2c-4.4-3.7-7.2-8.4-7.2-13.9C21 24.6 25.7 19 32 19s11 5.6 11 13.6c0 5.5-2.8 10.2-7.2 13.9H44" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="ADVC Orchestrator War Room — top">
+        <svg class="emblem" aria-hidden="true" focusable="false"><use href="#omega-symbol"/></svg>
+        <span class="brand-text">
+          <strong id="brandName">ADVC War Room</strong>
+          <span class="brand-sub" data-i18n="brand.sub">War Room · 0-Server</span>
+        </span>
+      </a>
+      <span class="war-badge"><span class="wdot" aria-hidden="true"></span><span data-i18n="brand.war">WAR ROOM · CLIENT-SIDE</span></span>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language / 언어">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="kr" aria-pressed="false">KR</button>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="./index.html"><span class="hub-long" data-i18n="nav.hub">Official Hub</span><span class="hub-short" data-i18n="nav.hubShort">Hub</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero / Command Deck ============ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Sovereign Command Deck · 100% Client-Side</span></p>
+          <h1 id="workspaceName" class="accent-text">ADVC War Room</h1>
+          <p class="hero-sub" id="heroSub">Zero-server orchestrator for live on-chain telemetry, daily mission command, and VIP client self-customization.</p>
+          <div class="hero-badges">
+            <span class="chip emerald" data-i18n="hero.badge1">Zero Server · Zero CDN</span>
+            <span class="chip" data-i18n="hero.badge2">Polygon PoS · Chain ID 137</span>
+            <span class="chip" data-i18n="hero.badge3">LocalStorage Persisted</span>
+            <span class="chip" data-i18n="hero.badge4">Read-Only On-Chain</span>
+          </div>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-gold" id="heroRefresh" data-i18n="hero.cta.refresh">Refresh Telemetry</button>
+            <button type="button" class="btn btn-ghost" id="exportBtn" data-i18n="hero.cta.export">Export Workspace JSON</button>
+            <button type="button" class="btn btn-outline" id="importBtn" data-i18n="hero.cta.import">Import JSON</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+          </div>
+        </div>
+        <div class="crest" aria-hidden="true">
+          <span class="ring r1"></span>
+          <span class="ring r2"></span>
+          <span class="ring r3"></span>
+          <svg class="emblem"><use href="#omega-symbol"/></svg>
+          <span class="crest-cap">WAR ROOM · Ω</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01. On-Chain Telemetry & Wallet Orchestrator ============ -->
+    <section class="section" id="telemetry" aria-labelledby="teleTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <h2 class="sec-title" id="teleTitle" data-i18n="tele.title">On-Chain Telemetry &amp; Wallet Orchestrator</h2>
+          <span class="status-chip syncing" id="netStatus" aria-live="polite"><span class="sdot" aria-hidden="true"></span><span id="netStatusText">STANDBY</span></span>
+        </div>
+        <div class="rule"></div>
+        <p class="sec-lead" data-i18n="tele.lead">Reads live data straight from Polygon PublicNode RPC and DexScreener in your browser — no backend, no API key. If a call fails, the deck shows a graceful fallback.</p>
+
+        <div class="module">
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="sk" data-i18n="tele.price.k">Target Token Price (USD)</span>
+              <span class="sv" id="tPrice">…</span>
+              <span class="ss"><span id="pairLabel">ADVC / WPOL</span> · <a class="tile-link" id="priceLink" href="https://dexscreener.com/polygon/0x4e8fdaf850209b408d150a8cfbc8afb0b066d6b8" target="_blank" rel="noopener noreferrer">DexScreener ↗</a></span>
+            </div>
+            <div class="stat">
+              <span class="sk" data-i18n="tele.supply.k">Total Supply</span>
+              <span class="sv"><span id="tSupply">…</span> <span class="unit" id="supplyUnit">ADVC</span></span>
+              <span class="ss" id="supplySub">Live on-chain totalSupply()</span>
+            </div>
+            <div class="stat">
+              <span class="sk" data-i18n="tele.lock.k">PinkLock V2 Vault Balance</span>
+              <span class="sv"><span id="tLock">…</span> <span class="unit" id="lockUnit">ADVC</span></span>
+              <span class="ss" id="lockSub">Live balanceOf(vault) · 80% locked in PinkLock V2</span>
+            </div>
+            <div class="stat">
+              <span class="sk" data-i18n="tele.block.k">Polygon Latest Block</span>
+              <span class="sv" id="tBlock">…</span>
+              <span class="ss" data-i18n="tele.block.sub">Polygon PoS · latest block</span>
+            </div>
+          </div>
+
+          <div class="notice" id="fallbackNote" hidden>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/><path d="M12 8v5M12 16h.01" stroke-linecap="round"/></svg>
+            <span id="fallbackText"></span>
+          </div>
+
+          <div class="tele-meta">
+            <span class="tele-target"><span class="tk" data-i18n="tele.target">Target Token</span><code id="targetTokenDisplay">0x5b41e1f16507834B42E503e79761dd2CC218Cb5A</code><button type="button" class="mini-copy" id="copyToken" data-i18n="copy">Copy</button></span>
+            <span class="spacer"></span>
+            <span id="lastUpdated" data-i18n="tele.never">Not synced yet</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="refreshBtn" data-i18n="tele.refresh">Refresh</button>
+          </div>
+
+          <div class="sub-divider"></div>
+
+          <div class="wallet-head">
+            <h3 data-i18n="wallet.title">Wallet Balance Lookup</h3>
+            <span class="badge gold" data-i18n="wallet.badge">Read-only · No signature</span>
+          </div>
+          <p class="muted" data-i18n="wallet.desc">Type any Polygon PoS wallet address to read its live POL balance and target-token balance directly on-chain. The address is never saved or sent anywhere else.</p>
+          <form class="wallet-form" id="walletForm" novalidate>
+            <label class="sr-only" for="walletInput" data-i18n="wallet.label">Polygon wallet address</label>
+            <input class="input mono" id="walletInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x… paste any Polygon wallet address" data-i18n-ph="wallet.placeholder">
+            <button type="submit" class="btn btn-gold" id="walletBtn" data-i18n="wallet.lookup">Lookup Balance</button>
+          </form>
+          <p class="form-msg" id="walletMsg" role="status" aria-live="polite"></p>
+          <div class="wallet-result" id="walletResult" hidden>
+            <div class="wr-addr">
+              <span data-i18n="wallet.addr">Address</span>
+              <code id="walletAddr"></code>
+              <a id="walletScan" href="https://polygonscan.com/" target="_blank" rel="noopener noreferrer" data-i18n="wallet.scan">View on PolygonScan</a>
+            </div>
+            <div class="wr-grid">
+              <div class="wr-tile"><span class="wr-k" data-i18n="wallet.pol">POL Balance</span><span class="wr-v" id="walletPol">—</span></div>
+              <div class="wr-tile"><span class="wr-k" id="walletTokLabel">Token Balance</span><span class="wr-v" id="walletTok">—</span></div>
+              <div class="wr-tile"><span class="wr-k" data-i18n="wallet.usd">Est. Value (USD)</span><span class="wr-v" id="walletUsd">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02. Missions & 03. Studio ============ -->
+    <section class="section" aria-label="Mission and studio modules">
+      <div class="wrap">
+        <div class="duo-grid">
+          <!-- 02. Daily Mission & Routine Orchestrator -->
+          <article class="module" id="missions" aria-labelledby="misTitle">
+            <div class="mod-head">
+              <span class="mod-num">02</span>
+              <h2 class="mod-title" id="misTitle" data-i18n="mis.title">Daily Mission &amp; Routine Orchestrator</h2>
+              <span class="badge" data-i18n="mis.badge">Auto-saved</span>
+            </div>
+            <div class="mod-rule"></div>
+            <p class="muted" data-i18n="mis.desc">Plan your daily strikes, check them off as you execute, and watch the victory gauge climb. Everything is stored in this browser automatically.</p>
+
+            <div class="progress-head">
+              <span class="pk" data-i18n="mis.progress">Daily Progress</span>
+              <span id="missionPct">0%</span>
+            </div>
+            <div class="progress" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Daily mission progress"><span id="progressFill"></span></div>
+            <div class="progress-meta">
+              <span id="missionCount"></span>
+              <span id="missionVictory" hidden></span>
+            </div>
+
+            <form class="mission-form" id="missionForm" novalidate>
+              <label class="sr-only" for="missionInput" data-i18n="mis.placeholder">Add a mission or routine…</label>
+              <input class="input" id="missionInput" type="text" maxlength="140" autocomplete="off" placeholder="Add a mission or routine…" data-i18n-ph="mis.placeholder">
+              <button type="submit" class="btn btn-gold" id="missionAddBtn" data-i18n="mis.add">Add Mission</button>
+            </form>
+            <p class="form-msg" id="missionMsg" role="status" aria-live="polite"></p>
+
+            <ul class="mission-list" id="missionList"></ul>
+            <p class="mission-empty" id="missionEmpty" hidden data-i18n="mis.empty">No missions yet. Add your first strike above.</p>
+
+            <div class="mission-foot">
+              <button type="button" class="btn btn-ghost btn-sm" id="missionReset" data-i18n="mis.reset">Reset Missions</button>
+            </div>
+          </article>
+
+          <!-- 03. Client Self-Customize Studio -->
+          <article class="module" id="studio" aria-labelledby="stuTitle">
+            <div class="mod-head">
+              <span class="mod-num">03</span>
+              <h2 class="mod-title" id="stuTitle" data-i18n="stu.title">Client Self-Customize Studio</h2>
+              <span class="badge gold" data-i18n="stu.badge">VIP Edition</span>
+            </div>
+            <div class="mod-rule"></div>
+            <p class="muted" data-i18n="stu.desc">White-label this war room for a VIP client in real time: rename the workspace, change the accent color, and point the telemetry at any ERC-20 token contract. Download the finished setup as JSON.</p>
+
+            <div class="field">
+              <label for="studioName" data-i18n="stu.name.label">Workspace Name</label>
+              <input class="input" id="studioName" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Sovereign Capital War Room" data-i18n-ph="stu.name.ph">
+            </div>
+
+            <div class="field">
+              <label for="studioSub" data-i18n="stu.sub.label">Subtitle</label>
+              <input class="input" id="studioSub" type="text" maxlength="120" autocomplete="off" placeholder="Short tagline shown under the title" data-i18n-ph="stu.sub.ph">
+            </div>
+
+            <div class="field">
+              <label id="accentLabel" data-i18n="stu.accent.label">Point Color</label>
+              <div class="swatches" role="radiogroup" aria-labelledby="accentLabel">
+                <button type="button" class="swatch" role="radio" aria-checked="true" data-accent-opt="gold"><i class="sw-dot sw-gold" aria-hidden="true"></i><span data-i18n="stu.accent.gold">Gold</span></button>
+                <button type="button" class="swatch" role="radio" aria-checked="false" data-accent-opt="emerald"><i class="sw-dot sw-emerald" aria-hidden="true"></i><span data-i18n="stu.accent.emerald">Emerald</span></button>
+                <button type="button" class="swatch" role="radio" aria-checked="false" data-accent-opt="royal"><i class="sw-dot sw-royal" aria-hidden="true"></i><span data-i18n="stu.accent.royal">Royal Blue</span></button>
+                <button type="button" class="swatch" role="radio" aria-checked="false" data-accent-opt="crimson"><i class="sw-dot sw-crimson" aria-hidden="true"></i><span data-i18n="stu.accent.crimson">Crimson</span></button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="studioToken" data-i18n="stu.token.label">Target Token Contract</label>
+              <input class="input mono" id="studioToken" type="text" maxlength="42" autocomplete="off" spellcheck="false" placeholder="0x… ERC-20 contract on Polygon" data-i18n-ph="stu.token.ph">
+              <p class="field-hint" id="tokenHint"></p>
+            </div>
+
+            <div class="studio-actions">
+              <button type="button" class="btn btn-gold" id="studioDownload" data-i18n="stu.actions.download">Download Settings JSON</button>
+              <button type="button" class="btn btn-ghost" id="studioReset" data-i18n="stu.actions.reset">Reset to Defaults</button>
+            </div>
+            <div class="studio-foot">
+              <button type="button" class="btn btn-outline btn-sm" id="studioExportAll" data-i18n="stu.actions.exportAll">Export Full Workspace</button>
+              <button type="button" class="btn btn-outline btn-sm" id="studioImport" data-i18n="stu.actions.import">Import JSON</button>
+            </div>
+            <p class="studio-msg" id="studioMsg" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about-col">
+          <div class="footer-brand">
+            <svg class="emblem" aria-hidden="true" focusable="false"><use href="#omega-symbol"/></svg>
+            <strong id="footerBrand">ADVC War Room</strong>
+          </div>
+          <p class="footer-about" data-i18n="footer.about">ADVC Orchestrator War Room — a zero-server, client-side command deck for on-chain telemetry, daily missions, and VIP self-customization. Part of the AdventureV Omega ecosystem on Polygon PoS.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.nav">Navigate</h4>
+          <a href="./index.html" data-i18n="footer.hub">Official Hub</a>
+          <a href="./game.html" data-i18n="footer.game">AdventureV Game</a>
+          <a href="https://github.com/dydgkrrhf1234567890-alt/AdventureV-Platform" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub Repository</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.sec">Verify On-Chain</h4>
+          <a href="https://polygonscan.com/address/0x5b41e1f16507834B42E503e79761dd2CC218Cb5A#code" target="_blank" rel="noopener noreferrer">PolygonScan · ADVC</a>
+          <a href="https://polygonscan.com/address/0x6C9A0D8B1c7a95a323d744dE30cf027694710633" target="_blank" rel="noopener noreferrer">PolygonScan · PinkLock V2</a>
+          <a href="https://dexscreener.com/polygon/0x4e8fdaf850209b408d150a8cfbc8afb0b066d6b8" target="_blank" rel="noopener noreferrer">DexScreener · ADVC / WPOL</a>
+        </div>
+      </div>
+      <p class="disclaimer" data-i18n="footer.disclaimer">This tool is provided for informational purposes only and does not constitute investment, financial, or legal advice. It runs entirely in your browser, requests no wallet connection or signature, and stores settings only in your browser's localStorage. Always verify the official contract address before interacting.</p>
+      <div class="footer-bottom">
+        <span data-i18n="footer.rights">© 2026 AdventureV Omega · M♥R Protocol. All rights reserved.</span>
+        <span class="motto">SATOR AREPO TENET OPERA ROTAS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function(){
+    "use strict";
+
+    /* ================= Constants (public on-chain data only) ================= */
+    var RPC_URL = "https://polygon-bor-rpc.publicnode.com";
+    var ADVC_CONTRACT = "0x5b41e1f16507834B42E503e79761dd2CC218Cb5A";
+    var PINKLOCK_VAULT = "0x6C9A0D8B1c7a95a323d744dE30cf027694710633";
+    var ADVC_PAIR = "0x4e8fdaf850209b408d150a8cfbc8afb0b066d6b8";
+    var STORAGE_KEY = "advc-orchestrator-v1";
+    var LANG_KEY = "advc-lang";
+    var MAX_MISSIONS = 50;
+    var ACCENTS = ["gold", "emerald", "royal", "crimson"];
+    var DEFAULT_CONFIG = { workspaceName: "ADVC War Room", subtitle: "", accent: "gold", targetToken: ADVC_CONTRACT };
+    var SEED_DEFS = [
+      { id: "seed-1", seedKey: "seed.m1" },
+      { id: "seed-2", seedKey: "seed.m2" },
+      { id: "seed-3", seedKey: "seed.m3" },
+      { id: "seed-4", seedKey: "seed.m4" }
+    ];
+
+    /* ================= I18N ================= */
+    var I18N = {
+      en: {
+        "skip": "Skip to content",
+        "doc.suffix": "Zero-Server Orchestrator",
+        "meta.desc": "ADVC Orchestrator War Room — a 100% client-side, zero-server command deck on Polygon PoS: live on-chain telemetry, wallet balance lookup, daily mission engine, and a VIP client self-customize studio.",
+        "brand.sub": "War Room · 0-Server",
+        "brand.war": "WAR ROOM · CLIENT-SIDE",
+        "nav.hub": "Official Hub",
+        "nav.hubShort": "Hub",
+        "default.subtitle": "Zero-server orchestrator for live on-chain telemetry, daily mission command, and VIP client self-customization.",
+        "hero.eyebrow": "Sovereign Command Deck · 100% Client-Side",
+        "hero.badge1": "Zero Server · Zero CDN",
+        "hero.badge2": "Polygon PoS · Chain ID 137",
+        "hero.badge3": "LocalStorage Persisted",
+        "hero.badge4": "Read-Only On-Chain",
+        "hero.cta.refresh": "Refresh Telemetry",
+        "hero.cta.export": "Export Workspace JSON",
+        "hero.cta.import": "Import JSON",
+        "copy": "Copy",
+        "copy.done": "Copied ✓",
+        "copy.fail": "Copy failed",
+        "tele.title": "On-Chain Telemetry & Wallet Orchestrator",
+        "tele.lead": "Reads live data straight from Polygon PublicNode RPC and DexScreener in your browser — no backend, no API key. If a call fails, the deck shows a graceful fallback.",
+        "tele.status.idle": "STANDBY",
+        "tele.status.syncing": "SYNCING…",
+        "tele.status.live": "LIVE",
+        "tele.status.partial": "PARTIAL · FALLBACK",
+        "tele.status.offline": "OFFLINE · FALLBACK",
+        "tele.price.k": "Target Token Price (USD)",
+        "tele.supply.k": "Total Supply",
+        "tele.lock.k": "PinkLock V2 Vault Balance",
+        "tele.block.k": "Polygon Latest Block",
+        "tele.block.sub": "Polygon PoS · latest block",
+        "tele.supply.sub": "Live on-chain totalSupply()",
+        "tele.lock.sub": "Live balanceOf(vault) · 80% locked in PinkLock V2",
+        "tele.fallback.ref": "RPC fallback · verified reference",
+        "tele.unavailable": "RPC unreachable",
+        "tele.loading": "Loading…",
+        "tele.updated": "Last synced",
+        "tele.attempted": "Last attempt",
+        "tele.never": "Not synced yet",
+        "tele.syncingMeta": "Syncing on-chain data…",
+        "tele.target": "Target Token",
+        "tele.refresh": "Refresh",
+        "tele.fallback.note": "RPC unreachable — showing verified reference values for ADVC. Live fields will resume on the next successful refresh.",
+        "tele.dexFailNote": "DexScreener is temporarily unreachable — on-chain data is live, but the price cannot be shown right now.",
+        "tele.price.fail": "See DexScreener",
+        "wallet.title": "Wallet Balance Lookup",
+        "wallet.badge": "Read-only · No signature",
+        "wallet.desc": "Type any Polygon PoS wallet address to read its live POL balance and target-token balance directly on-chain. The address is never saved or sent anywhere else.",
+        "wallet.label": "Polygon wallet address",
+        "wallet.placeholder": "0x… paste any Polygon wallet address",
+        "wallet.lookup": "Lookup Balance",
+        "wallet.loading": "Reading on-chain balances…",
+        "wallet.invalid": "Enter a valid Polygon address (0x + 40 hex characters).",
+        "wallet.fail": "Lookup failed — RPC unreachable. Please try again.",
+        "wallet.addr": "Address",
+        "wallet.scan": "View on PolygonScan",
+        "wallet.pol": "POL Balance",
+        "wallet.tok": "Token Balance",
+        "wallet.usd": "Est. Value (USD)",
+        "mis.title": "Daily Mission & Routine Orchestrator",
+        "mis.badge": "Auto-saved",
+        "mis.desc": "Plan your daily strikes, check them off as you execute, and watch the victory gauge climb. Everything is stored in this browser automatically.",
+        "mis.progress": "Daily Progress",
+        "mis.count": "{done} of {total} complete",
+        "mis.victory": "All missions complete — Victory!",
+        "mis.placeholder": "Add a mission or routine…",
+        "mis.add": "Add Mission",
+        "mis.addEmpty": "Type a mission first.",
+        "mis.max": "Mission limit reached (50).",
+        "mis.del": "Delete mission",
+        "mis.check": "Mark mission complete",
+        "mis.empty": "No missions yet. Add your first strike above.",
+        "mis.reset": "Reset Missions",
+        "mis.resetConfirm": "Click again to confirm",
+        "mis.resetDone": "Missions reset to the default routine.",
+        "seed.m1": "Review on-chain telemetry & market pulse",
+        "seed.m2": "Execute the 3 highest-priority war-room tasks",
+        "seed.m3": "Verify PinkLock vault & contract security status",
+        "seed.m4": "Reflect on today & draft tomorrow's strike plan",
+        "stu.title": "Client Self-Customize Studio",
+        "stu.badge": "VIP Edition",
+        "stu.desc": "White-label this war room for a VIP client in real time: rename the workspace, change the accent color, and point the telemetry at any ERC-20 token contract. Download the finished setup as JSON.",
+        "stu.name.label": "Workspace Name",
+        "stu.name.ph": "e.g. Sovereign Capital War Room",
+        "stu.sub.label": "Subtitle",
+        "stu.sub.ph": "Short tagline shown under the title",
+        "stu.accent.label": "Point Color",
+        "stu.accent.gold": "Gold",
+        "stu.accent.emerald": "Emerald",
+        "stu.accent.royal": "Royal Blue",
+        "stu.accent.crimson": "Crimson",
+        "stu.accent.hint": "Accent color applied live.",
+        "stu.token.label": "Target Token Contract",
+        "stu.token.ph": "0x… ERC-20 contract on Polygon",
+        "stu.token.hint": "0x + 40 hex · telemetry & wallet lookup follow this contract",
+        "stu.token.invalid": "Invalid address — keeping the previous target token.",
+        "stu.token.applied": "Target token updated — refreshing telemetry…",
+        "stu.actions.download": "Download Settings JSON",
+        "stu.actions.reset": "Reset to Defaults",
+        "stu.actions.exportAll": "Export Full Workspace",
+        "stu.actions.import": "Import JSON",
+        "stu.download.done": "Settings JSON downloaded.",
+        "stu.reset.done": "Studio reset to default settings.",
+        "msg.exported": "Workspace JSON exported.",
+        "msg.imported": "JSON imported and applied.",
+        "msg.importFail": "Import failed — not a valid orchestrator JSON file.",
+        "footer.about": "ADVC Orchestrator War Room — a zero-server, client-side command deck for on-chain telemetry, daily missions, and VIP self-customization. Part of the AdventureV Omega ecosystem on Polygon PoS.",
+        "footer.nav": "Navigate",
+        "footer.hub": "Official Hub",
+        "footer.game": "AdventureV Game",
+        "footer.github": "GitHub Repository",
+        "footer.sec": "Verify On-Chain",
+        "footer.disclaimer": "This tool is provided for informational purposes only and does not constitute investment, financial, or legal advice. It runs entirely in your browser, requests no wallet connection or signature, and stores settings only in your browser's localStorage. Always verify the official contract address before interacting.",
+        "footer.rights": "© 2026 AdventureV Omega · M♥R Protocol. All rights reserved."
+      },
+      kr: {
+        "skip": "본문으로 건너뛰기",
+        "doc.suffix": "서버비 0원 오케스트레이터",
+        "meta.desc": "ADVC 오케스트레이터 워룸 — Polygon PoS 위에서 100% 클라이언트 사이드로 동작하는 서버비 0원 커맨드 데크: 실시간 온체인 텔레메트리, 지갑 잔액 조회, 일일 미션 엔진, VIP 고객 셀프 커스터마이즈 스튜디오.",
+        "brand.sub": "워룸 · 0-서버",
+        "brand.war": "워룸 · 클라이언트 사이드",
+        "nav.hub": "공식 허브",
+        "nav.hubShort": "허브",
+        "default.subtitle": "실시간 온체인 텔레메트리, 일일 미션 지휘, VIP 고객 셀프 커스터마이즈를 위한 서버비 0원 오케스트레이터.",
+        "hero.eyebrow": "주권 커맨드 데크 · 100% 클라이언트 사이드",
+        "hero.badge1": "서버 0 · CDN 0",
+        "hero.badge2": "Polygon PoS · 체인 ID 137",
+        "hero.badge3": "로컬스토리지 영구 저장",
+        "hero.badge4": "읽기 전용 온체인",
+        "hero.cta.refresh": "텔레메트리 새로고침",
+        "hero.cta.export": "워크스페이스 JSON 내보내기",
+        "hero.cta.import": "JSON 불러오기",
+        "copy": "복사",
+        "copy.done": "복사 완료 ✓",
+        "copy.fail": "복사 실패",
+        "tele.title": "온체인 텔레메트리 & 지갑 오케스트레이터",
+        "tele.lead": "브라우저에서 Polygon PublicNode RPC와 DexScreener를 직접 호출해 실시간 데이터를 읽습니다 — 백엔드도 API 키도 없습니다. 호출이 실패하면 우아한 폴백을 표시합니다.",
+        "tele.status.idle": "대기",
+        "tele.status.syncing": "동기화 중…",
+        "tele.status.live": "실시간",
+        "tele.status.partial": "부분 연결 · 폴백",
+        "tele.status.offline": "오프라인 · 폴백",
+        "tele.price.k": "타깃 토큰 가격 (USD)",
+        "tele.supply.k": "총발행량",
+        "tele.lock.k": "PinkLock V2 금고 잔액",
+        "tele.block.k": "Polygon 최신 블록",
+        "tele.block.sub": "Polygon PoS · 최신 블록",
+        "tele.supply.sub": "온체인 totalSupply() 실시간",
+        "tele.lock.sub": "실시간 balanceOf(금고) · PinkLock V2 80% 락업",
+        "tele.fallback.ref": "RPC 폴백 · 검증된 기준값",
+        "tele.unavailable": "RPC 연결 불가",
+        "tele.loading": "불러오는 중…",
+        "tele.updated": "마지막 동기화",
+        "tele.attempted": "마지막 시도",
+        "tele.never": "아직 동기화 전",
+        "tele.syncingMeta": "온체인 데이터 동기화 중…",
+        "tele.target": "타깃 토큰",
+        "tele.refresh": "새로고침",
+        "tele.fallback.note": "RPC에 연결할 수 없어 ADVC 검증 기준값을 표시합니다. 다음 새로고침이 성공하면 실시간 값이 복구됩니다.",
+        "tele.dexFailNote": "DexScreener에 일시적으로 연결할 수 없습니다. 온체인 데이터는 실시간이지만 지금은 가격을 표시할 수 없습니다.",
+        "tele.price.fail": "DexScreener에서 확인",
+        "wallet.title": "지갑 잔액 조회",
+        "wallet.badge": "읽기 전용 · 서명 없음",
+        "wallet.desc": "임의의 Polygon PoS 지갑 주소를 입력하면 해당 지갑의 POL 잔액과 타깃 토큰 잔액을 온체인에서 직접 실시간 조회합니다. 주소는 저장되지 않으며 다른 곳으로 전송되지 않습니다.",
+        "wallet.label": "Polygon 지갑 주소",
+        "wallet.placeholder": "0x… 임의의 Polygon 지갑 주소 입력",
+        "wallet.lookup": "잔액 조회",
+        "wallet.loading": "온체인 잔액을 조회하는 중…",
+        "wallet.invalid": "올바른 Polygon 주소를 입력하세요 (0x + 40자리 16진수).",
+        "wallet.fail": "조회 실패 — RPC에 연결할 수 없습니다. 다시 시도하세요.",
+        "wallet.addr": "주소",
+        "wallet.scan": "PolygonScan에서 보기",
+        "wallet.pol": "POL 잔액",
+        "wallet.tok": "토큰 잔액",
+        "wallet.usd": "추정 가치 (USD)",
+        "mis.title": "일일 미션 & 루틴 오케스트레이터",
+        "mis.badge": "자동 저장",
+        "mis.desc": "오늘의 작전을 세우고 실행할 때마다 체크하세요. 승전 게이지가 차오릅니다. 모든 내용은 이 브라우저에 자동 저장됩니다.",
+        "mis.progress": "일일 진행률",
+        "mis.count": "{total}개 중 {done}개 완료",
+        "mis.victory": "모든 미션 완료 — 승전!",
+        "mis.placeholder": "미션 또는 루틴을 추가하세요…",
+        "mis.add": "미션 추가",
+        "mis.addEmpty": "미션 내용을 먼저 입력하세요.",
+        "mis.max": "미션은 최대 50개까지 추가할 수 있습니다.",
+        "mis.del": "미션 삭제",
+        "mis.check": "미션 완료 체크",
+        "mis.empty": "아직 미션이 없습니다. 위에서 첫 작전을 추가하세요.",
+        "mis.reset": "미션 초기화",
+        "mis.resetConfirm": "한 번 더 누르면 초기화",
+        "mis.resetDone": "미션이 기본 루틴으로 초기화되었습니다.",
+        "seed.m1": "온체인 텔레메트리·마켓 펄스 점검",
+        "seed.m2": "워룸 최우선 과제 3건 실행",
+        "seed.m3": "PinkLock 금고·컨트랙트 보안 상태 확인",
+        "seed.m4": "오늘 복기 및 내일의 작전 계획 수립",
+        "stu.title": "고객 셀프 커스터마이즈 스튜디오",
+        "stu.badge": "VIP 에디션",
+        "stu.desc": "이 워룸을 VIP 고객 전용으로 실시간 화이트라벨링하세요. 워크스페이스 이름, 포인트 컬러, 타깃 토큰 컨트랙트를 바꾸고 완성된 세팅을 JSON으로 내려받을 수 있습니다.",
+        "stu.name.label": "워크스페이스 이름",
+        "stu.name.ph": "예: Sovereign Capital War Room",
+        "stu.sub.label": "서브타이틀",
+        "stu.sub.ph": "제목 아래에 표시될 짧은 문구",
+        "stu.accent.label": "포인트 컬러",
+        "stu.accent.gold": "골드",
+        "stu.accent.emerald": "에메랄드",
+        "stu.accent.royal": "로열 블루",
+        "stu.accent.crimson": "크림슨",
+        "stu.accent.hint": "포인트 컬러가 실시간 적용되었습니다.",
+        "stu.token.label": "타깃 토큰 컨트랙트",
+        "stu.token.ph": "0x… Polygon ERC-20 컨트랙트",
+        "stu.token.hint": "0x + 40자리 16진수 · 텔레메트리와 지갑 조회가 이 컨트랙트를 따릅니다",
+        "stu.token.invalid": "잘못된 주소 — 이전 타깃 토큰을 유지합니다.",
+        "stu.token.applied": "타깃 토큰 변경 — 텔레메트리를 새로고침합니다…",
+        "stu.actions.download": "설정 JSON 다운로드",
+        "stu.actions.reset": "기본값으로 초기화",
+        "stu.actions.exportAll": "전체 워크스페이스 내보내기",
+        "stu.actions.import": "JSON 불러오기",
+        "stu.download.done": "설정 JSON을 내려받았습니다.",
+        "stu.reset.done": "스튜디오가 기본 설정으로 초기화되었습니다.",
+        "msg.exported": "워크스페이스 JSON을 내보냈습니다.",
+        "msg.imported": "JSON을 불러와 적용했습니다.",
+        "msg.importFail": "불러오기 실패 — 올바른 오케스트레이터 JSON 파일이 아닙니다.",
+        "footer.about": "ADVC 오케스트레이터 워룸 — 온체인 텔레메트리, 일일 미션, VIP 셀프 커스터마이즈를 위한 서버비 0원 클라이언트 사이드 커맨드 데크입니다. Polygon PoS 위 AdventureV Omega 생태계의 일부입니다.",
+        "footer.nav": "이동",
+        "footer.hub": "공식 허브",
+        "footer.game": "AdventureV 게임",
+        "footer.github": "GitHub 저장소",
+        "footer.sec": "온체인 검증",
+        "footer.disclaimer": "이 도구는 정보 제공 목적으로만 제공되며 투자·금융·법률 자문이 아닙니다. 전적으로 브라우저에서 실행되며 지갑 연결이나 서명을 요청하지 않고, 설정은 이 브라우저의 로컬스토리지에만 저장됩니다. 상호작용 전 반드시 공식 컨트랙트 주소를 확인하세요.",
+        "footer.rights": "© 2026 AdventureV Omega · M♥R Protocol. All rights reserved."
+      }
+    };
+
+    /* ================= State ================= */
+    var currentLang = "en";
+    var config = clone(DEFAULT_CONFIG);
+    var missions = [];
+    var telemetry = {
+      loading: false, queued: false, token: "", symbol: "ADVC", decimals: 18,
+      price: null, pairLabel: "", pairUrl: "", totalSupplyText: null, lockText: null, blockText: null,
+      rpcOk: null, dexOk: null, updatedAt: null
+    };
+    var lastWallet = null;
+    var walletBusy = false;
+    var msgState = { wallet: null, studio: null, mission: null };
+    var msgTimers = { wallet: null, studio: null, mission: null };
+    var tokenHintKey = "stu.token.hint";
+    var tokenHintErr = false;
+    var resetArmed = false;
+    var resetTimer = null;
+    var toastTimer = null;
+    var copyTimer = null;
+    var tokenDebounce = null;
+
+    /* ================= Helpers ================= */
+    function $(sel, root){ return (root || document).querySelector(sel); }
+    function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+    function clone(o){ return JSON.parse(JSON.stringify(o)); }
+    function t(key){
+      var d = I18N[currentLang] || I18N.en;
+      if (d && d[key] !== undefined) return d[key];
+      if (I18N.en[key] !== undefined) return I18N.en[key];
+      return key;
+    }
+    function fmt(tpl, vars){
+      return String(tpl).replace(/\{(\w+)\}/g, function(m, k){
+        return (vars && vars[k] !== undefined) ? String(vars[k]) : m;
+      });
+    }
+    function safeGet(key){ try { return window.localStorage.getItem(key); } catch(e){ return null; } }
+    function safeSet(key, val){ try { window.localStorage.setItem(key, val); } catch(e){} }
+    function uid(){ return "m-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7); }
+    function isAddress(s){ return typeof s === "string" && /^0x[0-9a-fA-F]{40}$/.test(s.trim()); }
+
+    /* ================= Persistence ================= */
+    function seedMissions(){
+      var out = [];
+      for (var i = 0; i < SEED_DEFS.length; i++){
+        out.push({ id: SEED_DEFS[i].id, seedKey: SEED_DEFS[i].seedKey, done: false });
+      }
+      return out;
+    }
+    function sanitizeConfig(raw){
+      var out = clone(DEFAULT_CONFIG);
+      if (!raw || typeof raw !== "object") return out;
+      if (typeof raw.workspaceName === "string" && raw.workspaceName.trim()) out.workspaceName = raw.workspaceName.trim().slice(0, 40);
+      if (typeof raw.subtitle === "string") out.subtitle = raw.subtitle.slice(0, 120);
+      if (ACCENTS.indexOf(raw.accent) !== -1) out.accent = raw.accent;
+      if (isAddress(raw.targetToken)) out.targetToken = raw.targetToken.trim();
+      return out;
+    }
+    function sanitizeMissions(arr){
+      var out = [];
+      if (!Array.isArray(arr)) return out;
+      for (var i = 0; i < arr.length; i++){
+        if (out.length >= MAX_MISSIONS) break;
+        var it = arr[i];
+        if (!it || typeof it !== "object") continue;
+        if (typeof it.seedKey === "string" && I18N.en[it.seedKey]){
+          out.push({ id: typeof it.id === "string" && it.id ? it.id : uid(), seedKey: it.seedKey, done: !!it.done });
+          continue;
+        }
+        if (typeof it.text === "string" && it.text.trim()){
+          out.push({ id: typeof it.id === "string" && it.id ? it.id : uid(), text: it.text.trim().slice(0, 140), done: !!it.done });
+        }
+      }
+      return out;
+    }
+    function loadState(){
+      config = clone(DEFAULT_CONFIG);
+      missions = seedMissions();
+      var raw = safeGet(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        var obj = JSON.parse(raw);
+        if (!obj || typeof obj !== "object") return;
+        if (obj.config && typeof obj.config === "object") config = sanitizeConfig(obj.config);
+        if (Array.isArray(obj.missions)) missions = sanitizeMissions(obj.missions);
+      } catch(e){}
+    }
+    function saveState(){
+      try {
+        safeSet(STORAGE_KEY, JSON.stringify({
+          version: 1,
+          config: {
+            workspaceName: config.workspaceName,
+            subtitle: config.subtitle,
+            accent: config.accent,
+            targetToken: config.targetToken
+          },
+          missions: missions
+        }));
+      } catch(e){}
+    }
+    function exportConfig(){
+      return {
+        workspaceName: effectiveName(),
+        subtitle: effectiveSubtitle(),
+        accent: config.accent,
+        targetToken: config.targetToken
+      };
+    }
+    function effectiveName(){
+      var n = (config.workspaceName || "").trim();
+      return n || DEFAULT_CONFIG.workspaceName;
+    }
+    function effectiveSubtitle(){
+      var s = (config.subtitle || "").trim();
+      return s || t("default.subtitle");
+    }
+    function slug(){
+      var s = effectiveName().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32);
+      return s || "advc-workspace";
+    }
+    function missionText(m){
+      if (m.seedKey){
+        var d = I18N[currentLang] || I18N.en;
+        if (d[m.seedKey]) return d[m.seedKey];
+        if (I18N.en[m.seedKey]) return I18N.en[m.seedKey];
+      }
+      return m.text || "";
+    }
+
+    /* ================= i18n & theme ================= */
+    function applyI18n(){
+      var d = I18N[currentLang] || I18N.en;
+      var nodes = document.querySelectorAll("[data-i18n]");
+      for (var i = 0; i < nodes.length; i++){
+        var el = nodes[i];
+        var key = el.getAttribute("data-i18n");
+        if (d[key] !== undefined) el.textContent = d[key];
+        else if (I18N.en[key] !== undefined) el.textContent = I18N.en[key];
+      }
+      var phs = document.querySelectorAll("[data-i18n-ph]");
+      for (var j = 0; j < phs.length; j++){
+        var pel = phs[j];
+        var pkey = pel.getAttribute("data-i18n-ph");
+        if (d[pkey] !== undefined) pel.setAttribute("placeholder", d[pkey]);
+      }
+      var arias = document.querySelectorAll("[data-i18n-aria]");
+      for (var k = 0; k < arias.length; k++){
+        var ael = arias[k];
+        var akey = ael.getAttribute("data-i18n-aria");
+        if (d[akey] !== undefined) ael.setAttribute("aria-label", d[akey]);
+      }
+    }
+    function updateTitle(){
+      document.title = effectiveName() + " · " + t("doc.suffix");
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute("content", t("meta.desc"));
+    }
+    function applyConfig(){
+      document.documentElement.setAttribute("data-accent", ACCENTS.indexOf(config.accent) !== -1 ? config.accent : "gold");
+      var name = effectiveName();
+      var bn = $("#brandName"); if (bn) bn.textContent = name;
+      var fb = $("#footerBrand"); if (fb) fb.textContent = name;
+      var hn = $("#workspaceName"); if (hn) hn.textContent = name;
+      var hs = $("#heroSub"); if (hs) hs.textContent = effectiveSubtitle();
+      var tt = $("#targetTokenDisplay"); if (tt) tt.textContent = config.targetToken;
+      updateTitle();
+    }
+    function renderSwatches(){
+      var btns = $$("[data-accent-opt]");
+      for (var i = 0; i < btns.length; i++){
+        var on = btns[i].getAttribute("data-accent-opt") === config.accent;
+        btns[i].setAttribute("aria-checked", on ? "true" : "false");
+      }
+    }
+    function syncStudioInputs(){
+      var n = $("#studioName"); if (n) n.value = config.workspaceName || "";
+      var s = $("#studioSub"); if (s) s.value = config.subtitle || "";
+      var tk = $("#studioToken"); if (tk){ tk.value = config.targetToken || ""; tk.classList.remove("invalid"); tk.removeAttribute("aria-invalid"); }
+    }
+    function setTokenHint(key, err){
+      tokenHintKey = key || "stu.token.hint";
+      tokenHintErr = !!err;
+      var h = $("#tokenHint");
+      if (!h) return;
+      h.textContent = t(tokenHintKey);
+      if (tokenHintErr) h.classList.add("err"); else h.classList.remove("err");
+    }
+
+    function setLang(lang){
+      if (!I18N[lang]) lang = "en";
+      currentLang = lang;
+      document.documentElement.lang = (lang === "kr") ? "ko" : "en";
+      applyI18n();
+      var btns = document.querySelectorAll(".lang-btn");
+      for (var i = 0; i < btns.length; i++){
+        btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-lang") === lang ? "true" : "false");
+      }
+      safeSet(LANG_KEY, lang);
+      applyConfig();
+      renderSwatches();
+      renderMissions();
+      renderTelemetry();
+      renderWallet();
+      renderMsg("wallet");
+      renderMsg("studio");
+      renderMsg("mission");
+      setTokenHint(tokenHintKey, tokenHintErr);
+    }
+
+    /* ================= Messages & toast ================= */
+    function setMsg(slot, key, vars, isErr, clearAfterMs){
+      msgState[slot] = key ? { key: key, vars: vars || {}, err: !!isErr } : null;
+      if (msgTimers[slot]){ clearTimeout(msgTimers[slot]); msgTimers[slot] = null; }
+      renderMsg(slot);
+      if (key && clearAfterMs){
+        msgTimers[slot] = setTimeout(function(){
+          msgState[slot] = null;
+          msgTimers[slot] = null;
+          renderMsg(slot);
+        }, clearAfterMs);
+      }
+    }
+    function renderMsg(slot){
+      var el = slot === "wallet" ? $("#walletMsg") : (slot === "studio" ? $("#studioMsg") : $("#missionMsg"));
+      if (!el) return;
+      var st = msgState[slot];
+      if (!st){ el.textContent = ""; el.classList.remove("err"); return; }
+      el.textContent = fmt(t(st.key), st.vars);
+      if (st.err) el.classList.add("err"); else el.classList.remove("err");
+    }
+    function showToast(key, vars){
+      var el = $("#toast");
+      if (!el) return;
+      el.textContent = fmt(t(key), vars || {});
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ el.classList.remove("show"); toastTimer = null; }, 2800);
+    }
+
+    /* ================= Missions ================= */
+    function renderResetBtn(){
+      var b = $("#missionReset");
+      if (!b) return;
+      if (resetArmed){ b.textContent = t("mis.resetConfirm"); b.classList.add("armed"); }
+      else { b.textContent = t("mis.reset"); b.classList.remove("armed"); }
+    }
+    function renderMissions(){
+      var list = $("#missionList");
+      if (!list) return;
+      list.innerHTML = "";
+      var total = missions.length;
+      var done = 0;
+      for (var i = 0; i < total; i++){
+        var m = missions[i];
+        if (m.done) done++;
+        var li = document.createElement("li");
+        li.className = "mission-item" + (m.done ? " done" : "");
+        li.setAttribute("data-id", m.id);
+        var idx = document.createElement("span");
+        idx.className = "m-idx";
+        idx.textContent = (i + 1 < 10 ? "0" : "") + (i + 1);
+        var lab = document.createElement("label");
+        lab.className = "m-main";
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "m-check";
+        cb.checked = !!m.done;
+        cb.setAttribute("data-id", m.id);
+        cb.setAttribute("aria-label", t("mis.check") + " " + (i + 1));
+        var txt = document.createElement("span");
+        txt.className = "m-text";
+        txt.textContent = missionText(m);
+        lab.appendChild(cb);
+        lab.appendChild(txt);
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "del-btn";
+        del.setAttribute("data-del", m.id);
+        del.setAttribute("aria-label", t("mis.del") + " " + (i + 1));
+        del.setAttribute("title", t("mis.del"));
+        del.textContent = "×";
+        li.appendChild(idx);
+        li.appendChild(lab);
+        li.appendChild(del);
+        list.appendChild(li);
+      }
+      var pct = total ? Math.round(done * 100 / total) : 0;
+      $("#missionPct").textContent = pct + "%";
+      $("#progressFill").style.width = pct + "%";
+      $("#progressBar").setAttribute("aria-valuenow", String(pct));
+      $("#missionCount").textContent = fmt(t("mis.count"), { done: String(done), total: String(total) });
+      var vic = $("#missionVictory");
+      if (total > 0 && done === total){
+        vic.hidden = false;
+        vic.textContent = t("mis.victory");
+      } else {
+        vic.hidden = true;
+        vic.textContent = "";
+      }
+      $("#missionEmpty").hidden = total !== 0;
+      renderResetBtn();
+    }
+
+    /* ================= On-chain helpers ================= */
+    function balanceOfData(addr){
+      return "0x70a08231" + addr.toLowerCase().replace(/^0x/, "").padStart(64, "0");
+    }
+    function decodeAbiString(hex){
+      try {
+        if (!hex || typeof hex !== "string") return "";
+        var h = hex.replace(/^0x/i, "");
+        if (h.length < 64) return "";
+        var outHex = "";
+        if (h.length >= 128){
+          var len = parseInt(h.slice(64, 128), 16);
+          if (isFinite(len) && len > 0 && len <= 128 && h.length >= 128 + len * 2){
+            outHex = h.slice(128, 128 + len * 2);
+          }
+        }
+        if (!outHex) outHex = h.slice(0, 64);
+        var bytes = new Uint8Array(outHex.length / 2);
+        for (var i = 0; i < bytes.length; i++) bytes[i] = parseInt(outHex.substr(i * 2, 2), 16);
+        var str = "";
+        if (typeof TextDecoder !== "undefined"){
+          str = new TextDecoder("utf-8").decode(bytes);
+        } else {
+          for (var j = 0; j < bytes.length; j++){
+            if (bytes[j] === 0) break;
+            str += String.fromCharCode(bytes[j]);
+          }
+        }
+        return str.replace(/\0+$/g, "").trim();
+      } catch(e){ return ""; }
+    }
+    function formatUnits(raw, decimals, maxFrac){
+      if (maxFrac == null) maxFrac = 4;
+      try {
+        var v = (typeof raw === "bigint") ? raw : BigInt(raw);
+        var neg = v < BigInt(0);
+        if (neg) v = -v;
+        var base = BigInt(10) ** BigInt(decimals);
+        var whole = v / base;
+        var frac = v % base;
+        var wholeStr = whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        var res;
+        if (frac === BigInt(0)){
+          res = wholeStr;
+        } else {
+          var rawFrac = frac.toString().padStart(decimals, "0");
+          var fracStr = rawFrac.slice(0, maxFrac).replace(/0+$/g, "");
+          if (!fracStr){
+            if (whole === BigInt(0) && /[1-9]/.test(rawFrac)) res = "<0." + "0".repeat(maxFrac - 1) + "1";
+            else res = wholeStr;
+          } else {
+            res = wholeStr + "." + fracStr;
+          }
+        }
+        return (neg ? "-" : "") + res;
+      } catch(e){ return "0"; }
+    }
+    function formatUsd(n){
+      try {
+        return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumSignificantDigits: 4 }).format(n);
+      } catch(e){ return "$" + Number(n).toPrecision(4); }
+    }
+    function formatUsdEstimate(n){
+      if (!isFinite(n)) return "—";
+      if (n <= 0) return "$0.00";
+      try {
+        if (n >= 1) return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(n);
+        return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumSignificantDigits: 3 }).format(n);
+      } catch(e){ return "$" + n.toPrecision(3); }
+    }
+    async function rpcCall(method, params){
+      var ctrl = null, timer = null;
+      if (typeof AbortController !== "undefined"){
+        ctrl = new AbortController();
+        timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 12000);
+      }
+      try {
+        var res = await fetch(RPC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params || [] }),
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        var data = await res.json();
+        if (!data || data.error || data.result === undefined || data.result === null) throw new Error("RPC error");
+        return data.result;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+    async function fetchDex(token){
+      var res = await fetch("https://api.dexscreener.com/latest/dex/tokens/" + encodeURIComponent(token), { cache: "no-store" });
+      if (!res.ok) throw new Error("DEX HTTP " + res.status);
+      var data = await res.json();
+      var pairs = (data && data.pairs) || [];
+      var best = null, bestLiq = -1;
+      for (var i = 0; i < pairs.length; i++){
+        var p = pairs[i];
+        if (!p) continue;
+        if (p.chainId && p.chainId !== "polygon") continue;
+        var liq = (p.liquidity && p.liquidity.usd) ? parseFloat(p.liquidity.usd) : 0;
+        if (!isFinite(liq)) liq = 0;
+        if (liq > bestLiq){ bestLiq = liq; best = p; }
+      }
+      if (!best) throw new Error("no pair");
+      var price = parseFloat(best.priceUsd);
+      if (!isFinite(price) || price <= 0) throw new Error("no price");
+      var base = (best.baseToken && best.baseToken.symbol) ? String(best.baseToken.symbol) : "";
+      var quote = (best.quoteToken && best.quoteToken.symbol) ? String(best.quoteToken.symbol) : "";
+      var pairLabel = (base && quote) ? (base + " / " + quote) : "DEX pair";
+      var pairUrl = (best.url && String(best.url).indexOf("https://dexscreener.com/") === 0) ? String(best.url) : "";
+      return { price: price, pairLabel: pairLabel, pairUrl: pairUrl || ("https://dexscreener.com/polygon/" + ADVC_PAIR) };
+    }
+
+    /* ================= Telemetry ================= */
+    async function refreshTelemetry(){
+      if (telemetry.loading){ telemetry.queued = true; return; }
+      telemetry.loading = true;
+      telemetry.queued = false;
+      var token = isAddress(config.targetToken) ? config.targetToken.trim() : ADVC_CONTRACT;
+      var tokenLc = token.toLowerCase();
+      var isAdvc = tokenLc === ADVC_CONTRACT.toLowerCase();
+      if (!telemetry.token || telemetry.token.toLowerCase() !== tokenLc){
+        telemetry.price = null;
+        telemetry.pairLabel = "";
+        telemetry.pairUrl = "";
+        telemetry.totalSupplyText = null;
+        telemetry.lockText = null;
+        telemetry.blockText = null;
+        telemetry.rpcOk = null;
+        telemetry.dexOk = null;
+        telemetry.symbol = isAdvc ? "ADVC" : "…";
+        telemetry.token = token;
+      }
+      renderTelemetry();
+
+      var results = await Promise.all([
+        rpcCall("eth_blockNumber", []).catch(function(){ return null; }),
+        rpcCall("eth_call", [{ to: token, data: "0x18160ddd" }, "latest"]).catch(function(){ return null; }),
+        rpcCall("eth_call", [{ to: token, data: balanceOfData(PINKLOCK_VAULT) }, "latest"]).catch(function(){ return null; }),
+        rpcCall("eth_call", [{ to: token, data: "0x95d89b41" }, "latest"]).catch(function(){ return null; }),
+        rpcCall("eth_call", [{ to: token, data: "0x313ce567" }, "latest"]).catch(function(){ return null; }),
+        fetchDex(token).catch(function(){ return null; })
+      ]);
+
+      // Target token changed while this request was in flight: restart for the new target.
+      if ((isAddress(config.targetToken) ? config.targetToken.trim() : ADVC_CONTRACT).toLowerCase() !== tokenLc){
+        telemetry.loading = false;
+        refreshTelemetry();
+        return;
+      }
+
+      var blockHex = results[0], supplyHex = results[1], lockHex = results[2];
+      var symHex = results[3], decHex = results[4], dex = results[5];
+      var rpcOk = !!(blockHex && supplyHex && lockHex);
+      var dec = 18;
+      if (decHex){
+        var d = parseInt(decHex, 16);
+        if (isFinite(d) && d >= 0 && d <= 36) dec = d;
+      }
+      var sym = symHex ? decodeAbiString(symHex) : "";
+      sym = sym.replace(/[^\w.\-]/g, "").slice(0, 12);
+      if (isAdvc) sym = "ADVC";
+      else if (!sym) sym = "TOKEN";
+
+      if (rpcOk){
+        try {
+          telemetry.totalSupplyText = formatUnits(supplyHex, dec, 2);
+          telemetry.lockText = formatUnits(lockHex, dec, 2);
+          var blk = parseInt(blockHex, 16);
+          telemetry.blockText = isFinite(blk) ? blk.toLocaleString("en-US") : "—";
+        } catch(e){
+          rpcOk = false;
+        }
+      }
+      if (!rpcOk){
+        telemetry.totalSupplyText = null;
+        telemetry.lockText = null;
+        telemetry.blockText = null;
+      }
+      telemetry.rpcOk = rpcOk;
+      telemetry.decimals = dec;
+      telemetry.symbol = sym;
+      telemetry.dexOk = !!dex;
+      if (dex){
+        telemetry.price = dex.price;
+        telemetry.pairLabel = dex.pairLabel;
+        telemetry.pairUrl = dex.pairUrl;
+      } else {
+        telemetry.price = null;
+        telemetry.pairLabel = isAdvc ? "ADVC / WPOL" : (rpcOk ? sym : "—");
+        telemetry.pairUrl = isAdvc ? ("https://dexscreener.com/polygon/" + ADVC_PAIR) : "https://dexscreener.com/polygon";
+      }
+      telemetry.updatedAt = Date.now();
+      telemetry.loading = false;
+      renderTelemetry();
+      renderWallet();
+      if (telemetry.queued){
+        telemetry.queued = false;
+        refreshTelemetry();
+      }
+    }
+
+    function renderTelemetry(){
+      var st = telemetry;
+      var loading = !!st.loading;
+      var chip = $("#netStatus");
+      var chipText = $("#netStatusText");
+      if (chip && chipText){
+        chip.className = "status-chip";
+        if (loading){ chip.classList.add("syncing"); chipText.textContent = t("tele.status.syncing"); }
+        else if (!st.updatedAt){ chipText.textContent = t("tele.status.idle"); }
+        else if (st.rpcOk && st.dexOk){ chip.classList.add("live"); chipText.textContent = t("tele.status.live"); }
+        else if (!st.rpcOk && !st.dexOk){ chip.classList.add("offline"); chipText.textContent = t("tele.status.offline"); }
+        else { chip.classList.add("partial"); chipText.textContent = t("tele.status.partial"); }
+      }
+
+      var isAdvc = st.token && st.token.toLowerCase() === ADVC_CONTRACT.toLowerCase();
+      var refMode = (!loading && !!st.updatedAt && !st.rpcOk);
+      var showAdvcRef = refMode && isAdvc;
+
+      var priceEl = $("#tPrice");
+      if (st.price != null && isFinite(st.price)) priceEl.textContent = formatUsd(st.price);
+      else if (loading) priceEl.textContent = t("tele.loading");
+      else if (st.dexOk === false) priceEl.textContent = t("tele.price.fail");
+      else priceEl.textContent = "—";
+
+      var supplyEl = $("#tSupply"), lockEl = $("#tLock"), blockEl = $("#tBlock");
+      if (st.totalSupplyText != null) supplyEl.textContent = st.totalSupplyText;
+      else if (loading) supplyEl.textContent = "…";
+      else if (showAdvcRef) supplyEl.textContent = "10,000,000,000";
+      else supplyEl.textContent = "—";
+
+      if (st.lockText != null) lockEl.textContent = st.lockText;
+      else if (loading) lockEl.textContent = "…";
+      else if (showAdvcRef) lockEl.textContent = "8,000,000,000";
+      else lockEl.textContent = "—";
+
+      if (st.blockText != null) blockEl.textContent = st.blockText;
+      else if (loading) blockEl.textContent = "…";
+      else blockEl.textContent = "—";
+
+      var unit = st.symbol || (isAdvc ? "ADVC" : "TOKEN");
+      if (unit === "…") unit = isAdvc ? "ADVC" : "…";
+      $("#supplyUnit").textContent = unit;
+      $("#lockUnit").textContent = unit;
+
+      if (refMode){
+        var sub = showAdvcRef ? t("tele.fallback.ref") : t("tele.unavailable");
+        $("#supplySub").textContent = sub;
+        $("#lockSub").textContent = sub;
+      } else {
+        $("#supplySub").textContent = t("tele.supply.sub");
+        $("#lockSub").textContent = t("tele.lock.sub");
+      }
+
+      $("#pairLabel").textContent = st.pairLabel || "—";
+      var link = $("#priceLink");
+      link.setAttribute("href", st.pairUrl || ("https://dexscreener.com/polygon/" + ADVC_PAIR));
+
+      var tt = $("#targetTokenDisplay");
+      if (tt) tt.textContent = config.targetToken;
+
+      var lu = $("#lastUpdated");
+      if (loading && !st.updatedAt) lu.textContent = t("tele.syncingMeta");
+      else if (loading) lu.textContent = t("tele.syncingMeta");
+      else if (st.updatedAt){
+        var dt = new Date(st.updatedAt);
+        var hh = ("0" + dt.getHours()).slice(-2), mm = ("0" + dt.getMinutes()).slice(-2), ss = ("0" + dt.getSeconds()).slice(-2);
+        lu.textContent = (st.rpcOk === false ? t("tele.attempted") : t("tele.updated")) + " · " + hh + ":" + mm + ":" + ss;
+      } else lu.textContent = t("tele.never");
+
+      var note = $("#fallbackNote");
+      var noteText = $("#fallbackText");
+      if (!loading && st.updatedAt && !st.rpcOk){
+        note.hidden = false;
+        noteText.textContent = t("tele.fallback.note");
+      } else if (!loading && st.updatedAt && st.rpcOk && !st.dexOk){
+        note.hidden = false;
+        noteText.textContent = t("tele.dexFailNote");
+      } else {
+        note.hidden = true;
+      }
+
+      var rb = $("#refreshBtn"); if (rb) rb.disabled = loading;
+      var hb = $("#heroRefresh"); if (hb) hb.disabled = loading;
+    }
+
+    /* ================= Wallet lookup ================= */
+    function renderWallet(){
+      var box = $("#walletResult");
+      if (!box) return;
+      if (!lastWallet){ box.hidden = true; return; }
+      box.hidden = false;
+      $("#walletAddr").textContent = lastWallet.address;
+      var scan = $("#walletScan");
+      scan.setAttribute("href", "https://polygonscan.com/address/" + lastWallet.address);
+      $("#walletPol").textContent = lastWallet.pol + " POL";
+      $("#walletTokLabel").textContent = t("wallet.tok") + " · " + lastWallet.symbol;
+      $("#walletTok").textContent = lastWallet.tok + " " + lastWallet.symbol;
+      var usdEl = $("#walletUsd");
+      var price = null;
+      if (telemetry.token && telemetry.token.toLowerCase() === lastWallet.token.toLowerCase() && telemetry.price != null){
+        price = telemetry.price;
+      }
+      if (price != null && isFinite(price) && price > 0 && lastWallet.tokNum > 0){
+        usdEl.textContent = formatUsdEstimate(lastWallet.tokNum * price);
+      } else if (lastWallet.tokNum === 0){
+        usdEl.textContent = "$0.00";
+      } else {
+        usdEl.textContent = "—";
+      }
+    }
+    async function lookupWallet(addr){
+      if (walletBusy) return;
+      var token = isAddress(config.targetToken) ? config.targetToken.trim() : ADVC_CONTRACT;
+      walletBusy = true;
+      var btn = $("#walletBtn");
+      btn.disabled = true;
+      setMsg("wallet", "wallet.loading");
+      try {
+        var results = await Promise.all([
+          rpcCall("eth_getBalance", [addr, "latest"]),
+          rpcCall("eth_call", [{ to: token, data: balanceOfData(addr) }, "latest"]),
+          rpcCall("eth_call", [{ to: token, data: "0x313ce567" }, "latest"]).catch(function(){ return null; }),
+          rpcCall("eth_call", [{ to: token, data: "0x95d89b41" }, "latest"]).catch(function(){ return null; })
+        ]);
+        var polHex = results[0], balHex = results[1], decHex = results[2], symHex = results[3];
+        if (!polHex || !balHex) throw new Error("rpc");
+        var dec = 18;
+        if (decHex){
+          var d = parseInt(decHex, 16);
+          if (isFinite(d) && d >= 0 && d <= 36) dec = d;
+        }
+        var isAdvc = token.toLowerCase() === ADVC_CONTRACT.toLowerCase();
+        var sym = symHex ? decodeAbiString(symHex).replace(/[^\w.\-]/g, "").slice(0, 12) : "";
+        if (isAdvc) sym = "ADVC";
+        else if (!sym) sym = (telemetry.token && telemetry.token.toLowerCase() === token.toLowerCase() && telemetry.symbol && telemetry.symbol !== "…") ? telemetry.symbol : "TOKEN";
+        var tokNum = 0;
+        try { tokNum = Number(BigInt(balHex)) / Math.pow(10, dec); } catch(e){ tokNum = 0; }
+        lastWallet = {
+          address: addr,
+          token: token,
+          pol: formatUnits(polHex, 18, 4),
+          tok: formatUnits(balHex, dec, 4),
+          tokNum: tokNum,
+          symbol: sym
+        };
+        setMsg("wallet", null);
+        renderWallet();
+      } catch(e){
+        setMsg("wallet", "wallet.fail", null, true);
+      }
+      walletBusy = false;
+      btn.disabled = false;
+    }
+
+    /* ================= JSON export / import ================= */
+    function downloadJson(filename, obj){
+      var blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 1600);
+    }
+    function exportWorkspace(){
+      var payload = {
+        app: "ADVC Orchestrator War Room",
+        version: 1,
+        type: "workspace",
+        exportedAt: new Date().toISOString(),
+        config: exportConfig(),
+        missions: missions.map(function(m){
+          return { id: m.id, text: missionText(m), done: !!m.done };
+        })
+      };
+      downloadJson(slug() + "-workspace.json", payload);
+      showToast("msg.exported");
+    }
+    function exportSettings(){
+      var payload = {
+        app: "ADVC Orchestrator War Room",
+        version: 1,
+        type: "studio-config",
+        exportedAt: new Date().toISOString(),
+        config: exportConfig()
+      };
+      downloadJson(slug() + "-studio-config.json", payload);
+      setMsg("studio", "stu.download.done", null, false, 3500);
+      showToast("stu.download.done");
+    }
+    function applyImport(obj){
+      if (!obj || typeof obj !== "object") throw new Error("bad json");
+      var cfgRaw = null, misRaw = null;
+      if (obj.config && typeof obj.config === "object") cfgRaw = obj.config;
+      else if (typeof obj.workspaceName === "string" || typeof obj.subtitle === "string" || typeof obj.accent === "string" || typeof obj.targetToken === "string") cfgRaw = obj;
+      if (Array.isArray(obj.missions)) misRaw = obj.missions;
+      if (!cfgRaw && !misRaw) throw new Error("no fields");
+      if (cfgRaw){
+        if (typeof cfgRaw.workspaceName === "string" && cfgRaw.workspaceName.trim()) config.workspaceName = cfgRaw.workspaceName.trim().slice(0, 40);
+        if (typeof cfgRaw.subtitle === "string") config.subtitle = cfgRaw.subtitle.trim().slice(0, 120);
+        if (ACCENTS.indexOf(cfgRaw.accent) !== -1) config.accent = cfgRaw.accent;
+        if (isAddress(cfgRaw.targetToken)) config.targetToken = cfgRaw.targetToken.trim();
+      }
+      if (misRaw) missions = sanitizeMissions(misRaw);
+      syncStudioInputs();
+      renderSwatches();
+      applyConfig();
+      renderMissions();
+      setTokenHint("stu.token.hint", false);
+      saveState();
+      refreshTelemetry();
+    }
+
+    /* ================= Clipboard ================= */
+    function copyText(text){
+      if (navigator.clipboard && window.isSecureContext){
+        return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+    function legacyCopy(text){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch(e){ return false; }
+    }
+
+    /* ================= Events ================= */
+    function bindEvents(){
+      var langBtns = document.querySelectorAll(".lang-btn");
+      for (var i = 0; i < langBtns.length; i++){
+        langBtns[i].addEventListener("click", function(){
+          setLang(this.getAttribute("data-lang"));
+        });
+      }
+
+      /* Hero & telemetry */
+      $("#heroRefresh").addEventListener("click", function(){ refreshTelemetry(); });
+      $("#refreshBtn").addEventListener("click", function(){ refreshTelemetry(); });
+      $("#exportBtn").addEventListener("click", exportWorkspace);
+      $("#importBtn").addEventListener("click", function(){ $("#importFile").click(); });
+      $("#studioExportAll").addEventListener("click", exportWorkspace);
+      $("#studioImport").addEventListener("click", function(){ $("#importFile").click(); });
+
+      $("#importFile").addEventListener("change", function(){
+        var input = this;
+        var file = input.files && input.files[0];
+        if (!file) return;
+        if (file.size > 256 * 1024){
+          showToast("msg.importFail");
+          setMsg("studio", "msg.importFail", null, true, 4000);
+          input.value = "";
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function(){
+          try {
+            var obj = JSON.parse(String(reader.result));
+            applyImport(obj);
+            showToast("msg.imported");
+            setMsg("studio", "msg.imported", null, false, 3500);
+          } catch(e){
+            showToast("msg.importFail");
+            setMsg("studio", "msg.importFail", null, true, 4000);
+          }
+          input.value = "";
+        };
+        reader.onerror = function(){
+          showToast("msg.importFail");
+          setMsg("studio", "msg.importFail", null, true, 4000);
+          input.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      $("#copyToken").addEventListener("click", function(){
+        var btn = this;
+        copyText(config.targetToken).then(function(ok){
+          if (ok) btn.classList.add("copied"); else btn.classList.remove("copied");
+          btn.textContent = ok ? t("copy.done") : t("copy.fail");
+          if (copyTimer) clearTimeout(copyTimer);
+          copyTimer = setTimeout(function(){
+            btn.classList.remove("copied");
+            btn.textContent = t("copy");
+            copyTimer = null;
+          }, 1800);
+        });
+      });
+
+      /* Wallet */
+      $("#walletForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var inp = $("#walletInput");
+        var v = (inp.value || "").trim();
+        if (!isAddress(v)){
+          inp.classList.add("invalid");
+          inp.setAttribute("aria-invalid", "true");
+          setMsg("wallet", "wallet.invalid", null, true);
+          return;
+        }
+        inp.classList.remove("invalid");
+        inp.removeAttribute("aria-invalid");
+        lookupWallet(v);
+      });
+      $("#walletInput").addEventListener("input", function(){
+        if (this.classList.contains("invalid") && isAddress(this.value)){
+          this.classList.remove("invalid");
+          this.removeAttribute("aria-invalid");
+          setMsg("wallet", null);
+        }
+      });
+
+      /* Missions */
+      $("#missionForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var inp = $("#missionInput");
+        var v = (inp.value || "").trim();
+        if (!v){
+          setMsg("mission", "mis.addEmpty", null, true, 2600);
+          inp.focus();
+          return;
+        }
+        if (missions.length >= MAX_MISSIONS){
+          setMsg("mission", "mis.max", null, true, 3200);
+          return;
+        }
+        missions.push({ id: uid(), text: v.slice(0, 140), done: false });
+        inp.value = "";
+        setMsg("mission", null);
+        saveState();
+        renderMissions();
+        inp.focus();
+      });
+      $("#missionList").addEventListener("change", function(e){
+        var cb = e.target;
+        if (!cb || !cb.classList || !cb.classList.contains("m-check")) return;
+        var id = cb.getAttribute("data-id");
+        for (var i = 0; i < missions.length; i++){
+          if (missions[i].id === id){ missions[i].done = !!cb.checked; break; }
+        }
+        saveState();
+        renderMissions();
+      });
+      $("#missionList").addEventListener("click", function(e){
+        var btn = e.target && e.target.closest ? e.target.closest(".del-btn") : null;
+        if (!btn) return;
+        var id = btn.getAttribute("data-del");
+        missions = missions.filter(function(m){ return m.id !== id; });
+        saveState();
+        renderMissions();
+      });
+      $("#missionReset").addEventListener("click", function(){
+        if (!resetArmed){
+          resetArmed = true;
+          renderResetBtn();
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function(){
+            resetArmed = false;
+            resetTimer = null;
+            renderResetBtn();
+          }, 4000);
+          return;
+        }
+        resetArmed = false;
+        if (resetTimer){ clearTimeout(resetTimer); resetTimer = null; }
+        missions = seedMissions();
+        saveState();
+        renderMissions();
+        showToast("mis.resetDone");
+      });
+
+      /* Studio */
+      $("#studioName").addEventListener("input", function(){
+        config.workspaceName = this.value.slice(0, 40);
+        applyConfig();
+        saveState();
+      });
+      $("#studioSub").addEventListener("input", function(){
+        config.subtitle = this.value.slice(0, 120);
+        applyConfig();
+        saveState();
+      });
+      var swBtns = $$("[data-accent-opt]");
+      for (var j = 0; j < swBtns.length; j++){
+        swBtns[j].addEventListener("click", function(){
+          var a = this.getAttribute("data-accent-opt");
+          if (ACCENTS.indexOf(a) === -1) return;
+          config.accent = a;
+          applyConfig();
+          renderSwatches();
+          saveState();
+          setMsg("studio", "stu.accent.hint", null, false, 2200);
+        });
+      }
+      $("#studioToken").addEventListener("input", function(){
+        var v = this.value.trim();
+        if (isAddress(v)){
+          this.classList.remove("invalid");
+          this.removeAttribute("aria-invalid");
+          if (v.toLowerCase() !== config.targetToken.toLowerCase()){
+            config.targetToken = v;
+            applyConfig();
+            saveState();
+            setTokenHint("stu.token.applied", false);
+            if (tokenDebounce) clearTimeout(tokenDebounce);
+            tokenDebounce = setTimeout(function(){ tokenDebounce = null; refreshTelemetry(); }, 650);
+          } else {
+            setTokenHint("stu.token.hint", false);
+          }
+        } else if (v.length === 0 || v.length < 42){
+          this.classList.remove("invalid");
+          this.removeAttribute("aria-invalid");
+          setTokenHint("stu.token.hint", false);
+        } else {
+          this.classList.add("invalid");
+          this.setAttribute("aria-invalid", "true");
+          setTokenHint("stu.token.invalid", true);
+        }
+      });
+      $("#studioToken").addEventListener("blur", function(){
+        if (!isAddress(this.value.trim())){
+          this.classList.add("invalid");
+          this.setAttribute("aria-invalid", "true");
+          setTokenHint("stu.token.invalid", true);
+        }
+      });
+      $("#studioDownload").addEventListener("click", exportSettings);
+      $("#studioReset").addEventListener("click", function(){
+        config = clone(DEFAULT_CONFIG);
+        syncStudioInputs();
+        renderSwatches();
+        applyConfig();
+        saveState();
+        setTokenHint("stu.token.hint", false);
+        setMsg("studio", "stu.reset.done", null, false, 3500);
+        showToast("stu.reset.done");
+        refreshTelemetry();
+      });
+    }
+
+    /* ================= Boot ================= */
+    function detectLang(){
+      var initial = "en";
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = (params.get("lang") || "").toLowerCase();
+        if (q === "kr" || q === "ko") initial = "kr";
+        else if (q === "en") initial = "en";
+        else {
+          var saved = safeGet(LANG_KEY);
+          if (saved === "kr" || saved === "en") initial = saved;
+        }
+      } catch(e){}
+      return initial;
+    }
+
+    loadState();
+    bindEvents();
+    setLang(detectLang());
+    syncStudioInputs();
+    setTokenHint("stu.token.hint", false);
+    refreshTelemetry();
+    setInterval(function(){
+      if (!document.hidden && !telemetry.loading) refreshTelemetry();
+    }, 60000);
+  })();
+  </script>
+</body>
+</html>

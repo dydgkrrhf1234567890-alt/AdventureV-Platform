@@ -372,6 +372,114 @@
     .studio-msg{min-height:1.15em;margin:12px 0 0;font-size:.78rem;color:#8fe6c9;line-height:1.5}
     .studio-msg.err{color:#ff9aa6}
 
+    /* ============ Plan / licensing ============ */
+    .plan-module{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 24px}
+    .plan-left{display:flex;align-items:flex-start;gap:14px;min-width:0;flex:1 1 420px}
+    .plan-text{min-width:0}
+    .plan-badge{
+      display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;flex:none;
+      font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;white-space:nowrap;line-height:1.3;
+      border:1px solid var(--line-strong);color:var(--accent-2);background:rgba(var(--accent-rgb),.09);
+    }
+    .plan-badge.pro{color:var(--accent-ink);background:linear-gradient(180deg,var(--btn-top),var(--btn-bottom));border-color:transparent}
+    .plan-title{font-family:var(--font-display);font-weight:500;font-size:clamp(1.02rem,2vw,1.28rem);margin:0 0 4px;line-height:1.3;overflow-wrap:anywhere}
+    .plan-desc{margin:0;color:var(--muted);font-size:.79rem;line-height:1.6;overflow-wrap:anywhere}
+    .plan-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .pro-pill{
+      display:inline-flex;align-items:center;padding:2px 6px;border-radius:6px;line-height:1.25;
+      font-size:.5rem;letter-spacing:.12em;font-weight:800;border:1px solid currentColor;opacity:.85;
+    }
+    .btn.is-locked{box-shadow:none}
+    .btn.is-locked .pro-pill{opacity:1}
+    .link-btn{
+      appearance:none;background:transparent;border:0;padding:0;cursor:pointer;font-family:inherit;
+      color:var(--accent-2);font-weight:700;font-size:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;
+    }
+    .link-btn:hover{color:#fff}
+    .plan-note{
+      display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-top:10px;
+      padding:9px 12px;border-radius:12px;border:1px dashed var(--line);background:rgba(var(--accent-rgb),.04);
+      font-size:.72rem;color:var(--muted);line-height:1.5;
+    }
+    .holder-hint{margin:8px 0 0;font-size:.72rem;color:var(--accent-2);line-height:1.55;opacity:.92}
+    .holder-banner{
+      margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:14px 16px;border-radius:14px;border:1px solid var(--line-strong);
+      background:linear-gradient(180deg,rgba(var(--accent-rgb),.13),rgba(var(--accent-rgb),.05));
+    }
+    .holder-banner > div{min-width:0;flex:1 1 240px}
+    .holder-banner strong{display:block;font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--accent-2);line-height:1.3;overflow-wrap:anywhere}
+    .holder-banner p{margin:3px 0 0;font-size:.76rem;color:var(--muted);line-height:1.55}
+
+    /* ============ Studio lock overlay ============ */
+    .studio-wrap{position:relative;margin-top:2px}
+    .studio-body{transition:filter .25s,opacity .25s}
+    .studio-wrap.locked .studio-body{filter:blur(3px);opacity:.3;pointer-events:none;user-select:none}
+    .lock-overlay{
+      position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;gap:8px;padding:22px 16px;border-radius:16px;border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(6,16,13,.58),rgba(6,16,13,.82));
+      -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+    }
+    .lock-icon{
+      width:44px;height:44px;border-radius:14px;border:1px solid var(--line-strong);
+      background:rgba(var(--accent-rgb),.1);display:flex;align-items:center;justify-content:center;color:var(--accent-2);
+    }
+    .lock-icon svg{width:22px;height:22px}
+    .lock-title{font-family:var(--font-display);font-weight:500;font-size:clamp(1.05rem,2vw,1.22rem);margin:2px 0 0;color:var(--text);line-height:1.32;max-width:360px;overflow-wrap:anywhere}
+    .lock-desc{margin:0;color:var(--muted);font-size:.79rem;line-height:1.6;max-width:380px}
+    .lock-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+    .lock-note{margin:2px 0 0;font-size:.68rem;color:var(--muted-2);line-height:1.5}
+
+    /* ============ PRO modal ============ */
+    .modal-backdrop{
+      position:fixed;inset:0;z-index:150;padding:24px 16px;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;
+      background:rgba(2,6,5,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    }
+    .modal{
+      position:relative;width:100%;max-width:780px;margin:auto;border:1px solid var(--line-strong);border-radius:22px;
+      background:linear-gradient(180deg,rgba(12,28,23,.985),rgba(5,12,10,.99));box-shadow:0 30px 90px rgba(0,0,0,.65);
+      padding:26px 26px 22px;overflow:hidden;outline:none;
+    }
+    .modal::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent-2),transparent);opacity:.7}
+    .modal-close{
+      position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+      background:rgba(255,255,255,.03);color:var(--muted);font-size:1.25rem;line-height:1;cursor:pointer;
+      display:inline-flex;align-items:center;justify-content:center;transition:color .2s,border-color .2s;
+    }
+    .modal-close:hover{color:var(--text);border-color:var(--line-strong)}
+    .modal-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 40px 6px 0}
+    .modal-title{font-family:var(--font-display);font-weight:500;font-size:clamp(1.38rem,3vw,1.82rem);margin:0;line-height:1.2;overflow-wrap:anywhere}
+    .modal-sub{color:var(--muted);font-size:.85rem;line-height:1.7;margin:8px 0 0}
+    .current-plan{
+      margin-top:14px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(var(--accent-rgb),.07);
+      display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;font-size:.78rem;color:var(--text);
+    }
+    .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+    .plan-card{border:1px solid var(--line-2);border-radius:16px;background:rgba(255,255,255,.02);padding:15px;display:flex;flex-direction:column;gap:6px;min-width:0}
+    .plan-card.featured{border-color:var(--line-strong);background:linear-gradient(180deg,rgba(var(--accent-rgb),.11),rgba(var(--accent-rgb),.03));box-shadow:0 0 0 3px rgba(var(--accent-rgb),.06)}
+    .plan-card h3{font-family:var(--font-display);font-weight:500;font-size:1.05rem;margin:0;line-height:1.3}
+    .plan-price{font-family:var(--font-display);font-size:.96rem;color:var(--accent-2);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+    .plan-card ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+    .plan-card li{font-size:.74rem;color:var(--muted);line-height:1.5;padding-left:14px;position:relative}
+    .plan-card li::before{content:"◆";position:absolute;left:0;top:0;font-size:.5rem;color:var(--accent);line-height:2.2}
+    .pc-tag{font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:700;line-height:1.4}
+    .modal-section{margin-top:18px;padding-top:15px;border-top:1px solid rgba(255,255,255,.07)}
+    .modal-section h4,.modal-box h4{font-family:var(--font-display);font-weight:500;font-size:1rem;margin:0 0 6px;color:var(--accent-2);letter-spacing:.02em;line-height:1.3}
+    .ms-desc{font-size:.77rem;color:var(--muted);line-height:1.6;margin:0 0 10px}
+    .license-row{display:flex;gap:10px}
+    .license-row .input{flex:1;min-width:0}
+    .license-row .btn{flex:none}
+    .modal-msg{min-height:1.1em;margin:9px 0 0;font-size:.76rem;color:#8fe6c9;line-height:1.5}
+    .modal-msg.err{color:#ff9aa6}
+    .modal-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+    .modal-box{border:1px solid var(--line-2);border-radius:16px;padding:15px;background:rgba(255,255,255,.018);min-width:0}
+    .modal-box p{font-size:.76rem;color:var(--muted);line-height:1.6;margin:0 0 10px}
+    .inquiry-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .inquiry-actions .btn{flex:1 1 auto}
+    .demo-key{display:block;margin:0 0 10px;font-family:var(--font-mono);font-size:.72rem;color:var(--accent-2);word-break:break-all}
+    .mono-id{font-family:var(--font-mono);letter-spacing:.02em}
+
     /* ============ Footer ============ */
     .site-footer{margin-top:84px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(6,16,13,.35),rgba(3,6,5,.96))}
     .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding:48px 0 30px}
@@ -397,6 +505,20 @@
     .toast.show{opacity:1;transform:translate(-50%,0)}
 
     /* ============ Responsive ============ */
+    @media (max-width:720px){
+      .plan-grid{grid-template-columns:1fr}
+      .modal-two{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .plan-left{flex-direction:column;gap:10px}
+      .plan-actions{width:100%}
+      .plan-actions .btn{flex:1 1 100%}
+      .license-row{flex-direction:column}
+      .license-row .btn{width:100%}
+      .modal{padding:22px 16px 18px;border-radius:18px}
+      .modal-backdrop{padding:12px 10px}
+      .holder-banner .btn{width:100%}
+    }
     @media (max-width:980px){
       .hero-grid{grid-template-columns:1fr}
       .crest{display:none}
@@ -502,8 +624,8 @@
           </div>
           <div class="hero-cta">
             <button type="button" class="btn btn-gold" id="heroRefresh" data-i18n="hero.cta.refresh">Refresh Telemetry</button>
-            <button type="button" class="btn btn-ghost" id="exportBtn" data-i18n="hero.cta.export">Export Workspace JSON</button>
-            <button type="button" class="btn btn-outline" id="importBtn" data-i18n="hero.cta.import">Import JSON</button>
+            <button type="button" class="btn btn-ghost pro-action" id="exportBtn"><span data-i18n="hero.cta.export">Export Workspace JSON</span><span class="pro-pill">PRO</span></button>
+            <button type="button" class="btn btn-outline pro-action" id="importBtn"><span data-i18n="hero.cta.import">Import JSON</span><span class="pro-pill">PRO</span></button>
             <input type="file" id="importFile" accept="application/json,.json" hidden>
           </div>
         </div>
@@ -513,6 +635,25 @@
           <span class="ring r3"></span>
           <svg class="emblem"><use href="#omega-symbol"/></svg>
           <span class="crest-cap">WAR ROOM · Ω</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Plan / License strip ============ -->
+    <section class="section plan-section" id="plan" aria-labelledby="planTitle">
+      <div class="wrap">
+        <div class="module plan-module">
+          <div class="plan-left">
+            <span class="plan-badge" id="planBadge">FREE PREVIEW</span>
+            <div class="plan-text">
+              <h2 class="plan-title" id="planTitle">Free Preview — on-chain telemetry &amp; 3 starter missions</h2>
+              <p class="plan-desc" id="planDesc">Explore live on-chain data and the wallet lookup for free. PRO unlocks the Client Self-Customize Studio, unlimited missions, and JSON export/import via license key or ADVC Holder Pass.</p>
+            </div>
+          </div>
+          <div class="plan-actions">
+            <button type="button" class="btn btn-gold btn-sm" id="planPrimaryBtn" data-i18n="plan.cta.unlock">Unlock PRO</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="planSecondaryBtn" data-i18n="plan.cta.holder">ADVC Holder Pass</button>
+          </div>
         </div>
       </div>
     </section>
@@ -571,6 +712,7 @@
             <span class="badge gold" data-i18n="wallet.badge">Read-only · No signature</span>
           </div>
           <p class="muted" data-i18n="wallet.desc">Type any Polygon PoS wallet address to read its live POL balance and target-token balance directly on-chain. The address is never saved or sent anywhere else.</p>
+          <p class="holder-hint" data-i18n="wallet.holderHint">ADVC Holder Pass: hold 10,000+ ADVC in the wallet you look up to unlock PRO.</p>
           <form class="wallet-form" id="walletForm" novalidate>
             <label class="sr-only" for="walletInput" data-i18n="wallet.label">Polygon wallet address</label>
             <input class="input mono" id="walletInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x… paste any Polygon wallet address" data-i18n-ph="wallet.placeholder">
@@ -587,6 +729,13 @@
               <div class="wr-tile"><span class="wr-k" data-i18n="wallet.pol">POL Balance</span><span class="wr-v" id="walletPol">—</span></div>
               <div class="wr-tile"><span class="wr-k" id="walletTokLabel">Token Balance</span><span class="wr-v" id="walletTok">—</span></div>
               <div class="wr-tile"><span class="wr-k" data-i18n="wallet.usd">Est. Value (USD)</span><span class="wr-v" id="walletUsd">—</span></div>
+            </div>
+            <div class="holder-banner" id="holderBanner" hidden>
+              <div>
+                <strong id="holderTitle"></strong>
+                <p id="holderDesc"></p>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" id="holderActivateBtn" data-i18n="holder.activate">Activate Holder Pass PRO</button>
             </div>
           </div>
         </div>
@@ -616,6 +765,10 @@
               <span id="missionCount"></span>
               <span id="missionVictory" hidden></span>
             </div>
+            <div class="plan-note" id="missionPlanNote">
+              <span id="missionFreeNote">Free Preview · up to 3 missions</span>
+              <button type="button" class="link-btn" id="missionUnlockBtn" data-i18n="mis.freeUnlock">Unlock unlimited missions →</button>
+            </div>
 
             <form class="mission-form" id="missionForm" novalidate>
               <label class="sr-only" for="missionInput" data-i18n="mis.placeholder">Add a mission or routine…</label>
@@ -637,10 +790,13 @@
             <div class="mod-head">
               <span class="mod-num">03</span>
               <h2 class="mod-title" id="stuTitle" data-i18n="stu.title">Client Self-Customize Studio</h2>
-              <span class="badge gold" data-i18n="stu.badge">VIP Edition</span>
+              <span class="badge gold" data-i18n="stu.badge">PRO · VIP Edition</span>
             </div>
             <div class="mod-rule"></div>
             <p class="muted" data-i18n="stu.desc">White-label this war room for a VIP client in real time: rename the workspace, change the accent color, and point the telemetry at any ERC-20 token contract. Download the finished setup as JSON.</p>
+
+            <div class="studio-wrap" id="studioWrap">
+              <div class="studio-body" id="studioBody">
 
             <div class="field">
               <label for="studioName" data-i18n="stu.name.label">Workspace Name</label>
@@ -673,10 +829,24 @@
               <button type="button" class="btn btn-ghost" id="studioReset" data-i18n="stu.actions.reset">Reset to Defaults</button>
             </div>
             <div class="studio-foot">
-              <button type="button" class="btn btn-outline btn-sm" id="studioExportAll" data-i18n="stu.actions.exportAll">Export Full Workspace</button>
-              <button type="button" class="btn btn-outline btn-sm" id="studioImport" data-i18n="stu.actions.import">Import JSON</button>
+              <button type="button" class="btn btn-outline btn-sm" id="studioExportAll"><span data-i18n="stu.actions.exportAll">Export Full Workspace</span><span class="pro-pill">PRO</span></button>
+              <button type="button" class="btn btn-outline btn-sm" id="studioImport"><span data-i18n="stu.actions.import">Import JSON</span><span class="pro-pill">PRO</span></button>
             </div>
             <p class="studio-msg" id="studioMsg" role="status" aria-live="polite"></p>
+              </div>
+
+              <div class="lock-overlay" id="studioLock">
+                <div class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+                <span class="badge gold" data-i18n="lock.badge">PRO Studio</span>
+                <h3 class="lock-title" data-i18n="lock.title">Client Self-Customize Studio is a PRO feature</h3>
+                <p class="lock-desc" data-i18n="lock.desc">Unlock live white-label editing, a custom target token, JSON settings download, and workspace export/import with a license key or the ADVC Holder Pass.</p>
+                <div class="lock-actions">
+                  <button type="button" class="btn btn-gold btn-sm" id="lockUnlockBtn" data-i18n="lock.unlock">Unlock PRO</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="lockDemoBtn" data-i18n="lock.demo">Preview Unlock</button>
+                </div>
+                <p class="lock-note" data-i18n="lock.note">Free Preview includes on-chain telemetry, wallet lookup, and up to 3 missions.</p>
+              </div>
+            </div>
           </article>
         </div>
       </div>
@@ -714,6 +884,95 @@
     </div>
   </footer>
 
+  <!-- ============ PRO / License Modal ============ -->
+  <div class="modal-backdrop" id="proModal" hidden>
+    <div class="modal" id="proModalBox" role="dialog" aria-modal="true" aria-labelledby="proModalTitle" tabindex="-1">
+      <button type="button" class="modal-close" id="proModalClose" data-i18n-aria="pro.close" aria-label="Close">×</button>
+      <div class="modal-head">
+        <span class="badge gold">PRO</span>
+        <h2 class="modal-title" id="proModalTitle" data-i18n="pro.title">Unlock Orchestrator PRO</h2>
+      </div>
+      <p class="modal-sub" data-i18n="pro.sub">Free Preview covers live on-chain telemetry, wallet lookup, and up to 3 missions. Unlock PRO for the Client Self-Customize Studio, unlimited missions, and JSON export/import.</p>
+
+      <div class="current-plan" id="currentPlanBox" hidden>
+        <span id="currentPlanText"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="deactivateBtn" data-i18n="pro.deactivate">Deactivate PRO (this device)</button>
+      </div>
+
+      <div class="plan-grid">
+        <div class="plan-card">
+          <span class="pc-tag" data-i18n="pro.plan.free.tag">Free Preview</span>
+          <h3 data-i18n="pro.plan.free.title">Starter Deck</h3>
+          <span class="plan-price" data-i18n="pro.plan.free.price">$0</span>
+          <ul>
+            <li data-i18n="pro.plan.free.f1">Live on-chain telemetry (ADVC price, supply, PinkLock, block)</li>
+            <li data-i18n="pro.plan.free.f2">Read-only wallet balance lookup</li>
+            <li data-i18n="pro.plan.free.f3">Up to 3 daily missions</li>
+          </ul>
+        </div>
+        <div class="plan-card featured">
+          <span class="pc-tag" data-i18n="pro.plan.pro.tag">PRO · Monthly Subscription</span>
+          <h3 data-i18n="pro.plan.pro.title">Sovereign Deck</h3>
+          <span class="plan-price" data-i18n="pro.plan.pro.price">Monthly · quote on inquiry</span>
+          <ul>
+            <li data-i18n="pro.plan.pro.f1">Client Self-Customize Studio (name, subtitle, color, target token)</li>
+            <li data-i18n="pro.plan.pro.f2">Unlimited missions (up to 50 per deck)</li>
+            <li data-i18n="pro.plan.pro.f3">Full JSON export / import &amp; white-label config download</li>
+          </ul>
+        </div>
+        <div class="plan-card">
+          <span class="pc-tag" data-i18n="pro.plan.vip.tag">VIP · 1:1 Custom Setup</span>
+          <h3 data-i18n="pro.plan.vip.title">Imperial Bespoke</h3>
+          <span class="plan-price" data-i18n="pro.plan.vip.price">Limited seats · quote on inquiry</span>
+          <ul>
+            <li data-i18n="pro.plan.vip.f1">Done-for-you white-label setup for your brand or token</li>
+            <li data-i18n="pro.plan.vip.f2">Custom target token, palette, and starter mission pack</li>
+            <li data-i18n="pro.plan.vip.f3">Delivered as a ready-to-import PRO JSON workspace</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4 data-i18n="pro.license.title">License Key Unlock</h4>
+        <p class="ms-desc" data-i18n="pro.license.desc">Already have a PRO license key? Enter it below to unlock this device instantly — verified offline, no server needed.</p>
+        <div class="license-row">
+          <label class="sr-only" for="licenseInput" data-i18n="pro.license.label">License key</label>
+          <input class="input mono" id="licenseInput" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="ADVC-PRO-XXXX-XXXX-XXXX" data-i18n-ph="pro.license.ph">
+          <button type="button" class="btn btn-gold" id="licenseActivateBtn" data-i18n="pro.license.activate">Activate License</button>
+        </div>
+        <p class="modal-msg" id="licenseMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="modal-two">
+        <div class="modal-box">
+          <h4 data-i18n="pro.demo.title">Demo / Preview Unlock</h4>
+          <p data-i18n="pro.demo.desc">Just exploring? Try every PRO feature on this device with a Demo Preview Pass. Nothing is charged and nothing leaves your browser.</p>
+          <code class="demo-key" id="demoKeyCode">ADVC-PRO-DEMO-2026-7F5F</code>
+          <div class="inquiry-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="demoUnlockBtn" data-i18n="pro.demo.btn">Demo / Preview Unlock</button>
+          </div>
+        </div>
+        <div class="modal-box">
+          <h4 data-i18n="pro.holder.title">ADVC Holder Pass</h4>
+          <p data-i18n="pro.holder.desc">Hold 10,000+ ADVC in any Polygon wallet: run a read-only wallet lookup in Module 01 and press “Activate Holder Pass PRO” on the holder banner. No wallet connection or signature required.</p>
+          <div class="inquiry-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="holderGoBtn" data-i18n="pro.holder.btn">Go to Wallet Lookup</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4 data-i18n="pro.inquiry.title">Subscribe / License Inquiry</h4>
+        <p class="ms-desc" data-i18n="pro.inquiry.desc">For a monthly PRO subscription or a VIP 1:1 setup, send an inquiry with your plan and workspace name. We reply with a quote and a license key.</p>
+        <div class="inquiry-actions">
+          <a class="btn btn-gold btn-sm" id="inquiryMail" href="mailto:flejtmvptuf@gmail.com?subject=ADVC%20Orchestrator%20PRO%20Inquiry" data-i18n="pro.inquiry.mail">Email Inquiry</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="inquiryKakao"><span data-i18n="pro.inquiry.kakao">Copy KakaoTalk ID</span> · <span class="mono-id">idcool601</span></button>
+        </div>
+        <p class="modal-msg" id="inquiryMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -728,13 +987,17 @@
     var STORAGE_KEY = "advc-orchestrator-v1";
     var LANG_KEY = "advc-lang";
     var MAX_MISSIONS = 50;
+    var MAX_FREE_MISSIONS = 3;
+    var HOLDER_PASS_MIN = 10000;
+    var HOLDER_PASS_MIN_TEXT = "10,000";
+    var DEMO_LICENSE_KEY = "ADVC-PRO-DEMO-2026-7F5F";
+    var LICENSE_SALT = "|MNR-ADVC-PRO-2026";
     var ACCENTS = ["gold", "emerald", "royal", "crimson"];
     var DEFAULT_CONFIG = { workspaceName: "ADVC War Room", subtitle: "", accent: "gold", targetToken: ADVC_CONTRACT };
     var SEED_DEFS = [
       { id: "seed-1", seedKey: "seed.m1" },
       { id: "seed-2", seedKey: "seed.m2" },
-      { id: "seed-3", seedKey: "seed.m3" },
-      { id: "seed-4", seedKey: "seed.m4" }
+      { id: "seed-3", seedKey: "seed.m3" }
     ];
 
     /* ================= I18N ================= */
@@ -818,9 +1081,8 @@
         "seed.m1": "Review on-chain telemetry & market pulse",
         "seed.m2": "Execute the 3 highest-priority war-room tasks",
         "seed.m3": "Verify PinkLock vault & contract security status",
-        "seed.m4": "Reflect on today & draft tomorrow's strike plan",
         "stu.title": "Client Self-Customize Studio",
-        "stu.badge": "VIP Edition",
+        "stu.badge": "PRO · VIP Edition",
         "stu.desc": "White-label this war room for a VIP client in real time: rename the workspace, change the accent color, and point the telemetry at any ERC-20 token contract. Download the finished setup as JSON.",
         "stu.name.label": "Workspace Name",
         "stu.name.ph": "e.g. Sovereign Capital War Room",
@@ -846,6 +1108,78 @@
         "msg.exported": "Workspace JSON exported.",
         "msg.imported": "JSON imported and applied.",
         "msg.importFail": "Import failed — not a valid orchestrator JSON file.",
+        "plan.badge.free": "FREE PREVIEW",
+        "plan.badge.pro": "PRO ACTIVE",
+        "plan.badge.demo": "PRO · DEMO PREVIEW",
+        "plan.badge.holder": "PRO · HOLDER PASS",
+        "plan.title.free": "Free Preview — on-chain telemetry & 3 starter missions",
+        "plan.desc.free": "Explore live on-chain data and the wallet lookup for free. PRO unlocks the Client Self-Customize Studio, unlimited missions, and JSON export/import via license key or ADVC Holder Pass.",
+        "plan.title.pro": "PRO Unlocked — Sovereign Command Deck",
+        "plan.desc.pro": "Active plan: {plan}. Studio, unlimited missions, and JSON export/import are unlocked on this device.",
+        "plan.cta.unlock": "Unlock PRO",
+        "plan.cta.manage": "Manage License",
+        "plan.cta.holder": "ADVC Holder Pass",
+        "plan.type.license": "PRO License Key",
+        "plan.type.demo": "Demo Preview Pass",
+        "plan.type.holder": "ADVC Holder Pass",
+        "lock.badge": "PRO Studio",
+        "lock.title": "Client Self-Customize Studio is a PRO feature",
+        "lock.desc": "Unlock live white-label editing, a custom target token, JSON settings download, and workspace export/import with a license key or the ADVC Holder Pass.",
+        "lock.unlock": "Unlock PRO",
+        "lock.demo": "Preview Unlock",
+        "lock.note": "Free Preview includes on-chain telemetry, wallet lookup, and up to 3 missions.",
+        "wallet.holderHint": "ADVC Holder Pass: hold 10,000+ ADVC in the wallet you look up to unlock PRO.",
+        "holder.title": "ADVC Holder Pass eligible — {min}+ ADVC detected",
+        "holder.desc": "This wallet meets the Holder Pass threshold. Activate PRO on this device — no signature needed.",
+        "holder.activate": "Activate Holder Pass PRO",
+        "mis.freeNote": "Free Preview · up to {max} missions",
+        "mis.freeUnlock": "Unlock unlimited missions →",
+        "mis.freeLimit": "Free Preview is limited to 3 missions. Unlock PRO for unlimited missions.",
+        "pro.title": "Unlock Orchestrator PRO",
+        "pro.sub": "Free Preview covers live on-chain telemetry, wallet lookup, and up to 3 missions. Unlock PRO for the Client Self-Customize Studio, unlimited missions, and JSON export/import.",
+        "pro.close": "Close",
+        "pro.lockedTitle": "PRO feature — click to unlock",
+        "pro.deactivate": "Deactivate PRO (this device)",
+        "pro.current": "Active on this device: {plan} · since {since}",
+        "pro.plan.free.tag": "Free Preview",
+        "pro.plan.free.title": "Starter Deck",
+        "pro.plan.free.price": "$0",
+        "pro.plan.free.f1": "Live on-chain telemetry (ADVC price, supply, PinkLock, block)",
+        "pro.plan.free.f2": "Read-only wallet balance lookup",
+        "pro.plan.free.f3": "Up to 3 daily missions",
+        "pro.plan.pro.tag": "PRO · Monthly Subscription",
+        "pro.plan.pro.title": "Sovereign Deck",
+        "pro.plan.pro.price": "Monthly · quote on inquiry",
+        "pro.plan.pro.f1": "Client Self-Customize Studio (name, subtitle, color, target token)",
+        "pro.plan.pro.f2": "Unlimited missions (up to 50 per deck)",
+        "pro.plan.pro.f3": "Full JSON export / import & white-label config download",
+        "pro.plan.vip.tag": "VIP · 1:1 Custom Setup",
+        "pro.plan.vip.title": "Imperial Bespoke",
+        "pro.plan.vip.price": "Limited seats · quote on inquiry",
+        "pro.plan.vip.f1": "Done-for-you white-label setup for your brand or token",
+        "pro.plan.vip.f2": "Custom target token, palette, and starter mission pack",
+        "pro.plan.vip.f3": "Delivered as a ready-to-import PRO JSON workspace",
+        "pro.license.title": "License Key Unlock",
+        "pro.license.desc": "Already have a PRO license key? Enter it below to unlock this device instantly — verified offline, no server needed.",
+        "pro.license.label": "License key",
+        "pro.license.ph": "ADVC-PRO-XXXX-XXXX-XXXX",
+        "pro.license.activate": "Activate License",
+        "pro.license.invalid": "Invalid license key. Check the key and try again.",
+        "pro.license.activated": "PRO License activated — welcome to the Sovereign Deck.",
+        "pro.demo.title": "Demo / Preview Unlock",
+        "pro.demo.desc": "Just exploring? Try every PRO feature on this device with a Demo Preview Pass. Nothing is charged and nothing leaves your browser.",
+        "pro.demo.btn": "Demo / Preview Unlock",
+        "pro.holder.title": "ADVC Holder Pass",
+        "pro.holder.desc": "Hold 10,000+ ADVC in any Polygon wallet: run a read-only wallet lookup in Module 01 and press “Activate Holder Pass PRO” on the holder banner. No wallet connection or signature required.",
+        "pro.holder.btn": "Go to Wallet Lookup",
+        "pro.inquiry.title": "Subscribe / License Inquiry",
+        "pro.inquiry.desc": "For a monthly PRO subscription or a VIP 1:1 setup, send an inquiry with your plan and workspace name. We reply with a quote and a license key.",
+        "pro.inquiry.mail": "Email Inquiry",
+        "pro.inquiry.kakao": "Copy KakaoTalk ID",
+        "pro.inquiry.copied": "KakaoTalk ID copied: idcool601",
+        "pro.deactivated": "PRO deactivated on this device — studio reset to defaults.",
+        "toast.pro.demo": "Demo Preview Pass activated — PRO unlocked.",
+        "toast.pro.holder": "ADVC Holder Pass activated — PRO unlocked.",
         "footer.about": "ADVC Orchestrator War Room — a zero-server, client-side command deck for on-chain telemetry, daily missions, and VIP self-customization. Part of the AdventureV Omega ecosystem on Polygon PoS.",
         "footer.nav": "Navigate",
         "footer.hub": "Official Hub",
@@ -934,9 +1268,8 @@
         "seed.m1": "온체인 텔레메트리·마켓 펄스 점검",
         "seed.m2": "워룸 최우선 과제 3건 실행",
         "seed.m3": "PinkLock 금고·컨트랙트 보안 상태 확인",
-        "seed.m4": "오늘 복기 및 내일의 작전 계획 수립",
         "stu.title": "고객 셀프 커스터마이즈 스튜디오",
-        "stu.badge": "VIP 에디션",
+        "stu.badge": "PRO · VIP 에디션",
         "stu.desc": "이 워룸을 VIP 고객 전용으로 실시간 화이트라벨링하세요. 워크스페이스 이름, 포인트 컬러, 타깃 토큰 컨트랙트를 바꾸고 완성된 세팅을 JSON으로 내려받을 수 있습니다.",
         "stu.name.label": "워크스페이스 이름",
         "stu.name.ph": "예: Sovereign Capital War Room",
@@ -962,6 +1295,78 @@
         "msg.exported": "워크스페이스 JSON을 내보냈습니다.",
         "msg.imported": "JSON을 불러와 적용했습니다.",
         "msg.importFail": "불러오기 실패 — 올바른 오케스트레이터 JSON 파일이 아닙니다.",
+        "plan.badge.free": "무료 체험",
+        "plan.badge.pro": "PRO 활성",
+        "plan.badge.demo": "PRO · 데모 미리보기",
+        "plan.badge.holder": "PRO · 홀더 패스",
+        "plan.title.free": "무료 체험 — 온체인 텔레메트리 & 기본 미션 3개",
+        "plan.desc.free": "실시간 온체인 데이터와 지갑 잔액 조회를 무료로 사용하세요. PRO는 라이선스 키 또는 ADVC 홀더 패스로 고객 셀프 커스터마이즈 스튜디오, 무제한 미션, JSON 내보내기/불러오기를 잠금 해제합니다.",
+        "plan.title.pro": "PRO 잠금 해제 — 소버린 커맨드 데크",
+        "plan.desc.pro": "활성 플랜: {plan}. 이 기기에서 스튜디오, 무제한 미션, JSON 내보내기/불러오기가 잠금 해제되었습니다.",
+        "plan.cta.unlock": "PRO 잠금 해제",
+        "plan.cta.manage": "라이선스 관리",
+        "plan.cta.holder": "ADVC 홀더 패스",
+        "plan.type.license": "PRO 라이선스 키",
+        "plan.type.demo": "데모 미리보기 패스",
+        "plan.type.holder": "ADVC 홀더 패스",
+        "lock.badge": "PRO 스튜디오",
+        "lock.title": "고객 셀프 커스터마이즈 스튜디오는 PRO 기능입니다",
+        "lock.desc": "라이선스 키 또는 ADVC 홀더 패스로 실시간 화이트라벨 편집, 타깃 토큰 변경, 설정 JSON 다운로드, 워크스페이스 내보내기/불러오기를 잠금 해제하세요.",
+        "lock.unlock": "PRO 잠금 해제",
+        "lock.demo": "미리보기 잠금 해제",
+        "lock.note": "무료 체험에는 온체인 텔레메트리, 지갑 잔액 조회, 미션 3개까지 포함됩니다.",
+        "wallet.holderHint": "ADVC 홀더 패스: 조회한 지갑에 10,000 ADVC 이상 보유하면 PRO가 잠금 해제됩니다.",
+        "holder.title": "ADVC 홀더 패스 자격 충족 — {min}+ ADVC 감지",
+        "holder.desc": "이 지갑은 홀더 패스 기준을 충족합니다. 서명 없이 이 기기에서 PRO를 활성화하세요.",
+        "holder.activate": "홀더 패스 PRO 활성화",
+        "mis.freeNote": "무료 체험 · 미션 최대 {max}개",
+        "mis.freeUnlock": "무제한 미션 잠금 해제 →",
+        "mis.freeLimit": "무료 체험은 미션 3개까지입니다. PRO에서 무제한 미션을 잠금 해제하세요.",
+        "pro.title": "오케스트레이터 PRO 잠금 해제",
+        "pro.sub": "무료 체험은 실시간 온체인 텔레메트리, 지갑 잔액 조회, 미션 3개까지 제공됩니다. PRO에서 고객 셀프 커스터마이즈 스튜디오, 무제한 미션, JSON 내보내기/불러오기를 잠금 해제하세요.",
+        "pro.close": "닫기",
+        "pro.lockedTitle": "PRO 기능 — 클릭하여 잠금 해제",
+        "pro.deactivate": "PRO 비활성화 (이 기기)",
+        "pro.current": "이 기기 활성 플랜: {plan} · {since}부터",
+        "pro.plan.free.tag": "무료 체험",
+        "pro.plan.free.title": "스타터 데크",
+        "pro.plan.free.price": "$0",
+        "pro.plan.free.f1": "실시간 온체인 텔레메트리 (ADVC 가격·총발행량·PinkLock·블록)",
+        "pro.plan.free.f2": "읽기 전용 지갑 잔액 조회",
+        "pro.plan.free.f3": "일일 미션 최대 3개",
+        "pro.plan.pro.tag": "PRO · 월간 구독",
+        "pro.plan.pro.title": "소버린 데크",
+        "pro.plan.pro.price": "월간 구독 · 문의 시 견적",
+        "pro.plan.pro.f1": "고객 셀프 커스터마이즈 스튜디오 (이름·서브타이틀·컬러·타깃 토큰)",
+        "pro.plan.pro.f2": "무제한 미션 (데크당 최대 50개)",
+        "pro.plan.pro.f3": "전체 JSON 내보내기/불러오기 · 화이트라벨 설정 다운로드",
+        "pro.plan.vip.tag": "VIP · 1:1 맞춤 세팅",
+        "pro.plan.vip.title": "임페리얼 비스포크",
+        "pro.plan.vip.price": "소수 한정 · 문의 시 견적",
+        "pro.plan.vip.f1": "브랜드·토큰 전용 화이트라벨 세팅 대행",
+        "pro.plan.vip.f2": "타깃 토큰·팔레트·기본 미션 팩 맞춤 구성",
+        "pro.plan.vip.f3": "바로 불러올 수 있는 PRO JSON 워크스페이스로 납품",
+        "pro.license.title": "라이선스 키 잠금 해제",
+        "pro.license.desc": "PRO 라이선스 키가 있으신가요? 아래에 입력하면 서버 없이 오프라인 검증으로 이 기기에서 즉시 잠금이 해제됩니다.",
+        "pro.license.label": "라이선스 키",
+        "pro.license.ph": "ADVC-PRO-XXXX-XXXX-XXXX",
+        "pro.license.activate": "라이선스 활성화",
+        "pro.license.invalid": "유효하지 않은 라이선스 키입니다. 키를 확인 후 다시 시도하세요.",
+        "pro.license.activated": "PRO 라이선스 활성화 완료 — 소버린 데크에 오신 것을 환영합니다.",
+        "pro.demo.title": "데모 / 미리보기 잠금 해제",
+        "pro.demo.desc": "둘러보는 중이신가요? 데모 미리보기 패스로 이 기기에서 모든 PRO 기능을 체험하세요. 결제도 없고 브라우저 밖으로 나가는 데이터도 없습니다.",
+        "pro.demo.btn": "데모 / 미리보기 잠금 해제",
+        "pro.holder.title": "ADVC 홀더 패스",
+        "pro.holder.desc": "어떤 Polygon 지갑이든 10,000 ADVC 이상 보유하면: 모듈 01에서 읽기 전용 지갑 조회를 실행한 뒤 홀더 배너의 '홀더 패스 PRO 활성화'를 누르세요. 지갑 연결이나 서명이 필요 없습니다.",
+        "pro.holder.btn": "지갑 조회로 이동",
+        "pro.inquiry.title": "구독 / 라이선스 발급 문의",
+        "pro.inquiry.desc": "월간 PRO 구독 또는 VIP 1:1 맞춤 세팅을 원하시면 플랜과 워크스페이스 이름을 적어 문의하세요. 견적과 라이선스 키를 회신해 드립니다.",
+        "pro.inquiry.mail": "이메일 문의",
+        "pro.inquiry.kakao": "카카오톡 ID 복사",
+        "pro.inquiry.copied": "카카오톡 ID 복사 완료: idcool601",
+        "pro.deactivated": "이 기기에서 PRO가 비활성화되었습니다 — 스튜디오가 기본값으로 초기화되었습니다.",
+        "toast.pro.demo": "데모 미리보기 패스 활성화 — PRO 잠금 해제.",
+        "toast.pro.holder": "ADVC 홀더 패스 활성화 — PRO 잠금 해제.",
         "footer.about": "ADVC 오케스트레이터 워룸 — 온체인 텔레메트리, 일일 미션, VIP 셀프 커스터마이즈를 위한 서버비 0원 클라이언트 사이드 커맨드 데크입니다. Polygon PoS 위 AdventureV Omega 생태계의 일부입니다.",
         "footer.nav": "이동",
         "footer.hub": "공식 허브",
@@ -984,8 +1389,10 @@
     };
     var lastWallet = null;
     var walletBusy = false;
-    var msgState = { wallet: null, studio: null, mission: null };
-    var msgTimers = { wallet: null, studio: null, mission: null };
+    var licenseState = null;
+    var modalLastFocus = null;
+    var msgState = { wallet: null, studio: null, mission: null, license: null, inquiry: null };
+    var msgTimers = { wallet: null, studio: null, mission: null, license: null, inquiry: null };
     var tokenHintKey = "stu.token.hint";
     var tokenHintErr = false;
     var resetArmed = false;
@@ -1051,6 +1458,7 @@
     function loadState(){
       config = clone(DEFAULT_CONFIG);
       missions = seedMissions();
+      licenseState = null;
       var raw = safeGet(STORAGE_KEY);
       if (!raw) return;
       try {
@@ -1058,21 +1466,168 @@
         if (!obj || typeof obj !== "object") return;
         if (obj.config && typeof obj.config === "object") config = sanitizeConfig(obj.config);
         if (Array.isArray(obj.missions)) missions = sanitizeMissions(obj.missions);
+        if (obj.license && typeof obj.license === "object"){
+          var lt = obj.license.type;
+          if (lt === "license" || lt === "demo" || lt === "holder"){
+            var exp = Number(obj.license.expiresAt);
+            if (!exp || Date.now() <= exp){
+              licenseState = { type: lt, activatedAt: Number(obj.license.activatedAt) || Date.now() };
+              if (typeof obj.license.keyId === "string") licenseState.keyId = obj.license.keyId.slice(-4);
+              if (exp) licenseState.expiresAt = exp;
+            }
+          }
+        }
       } catch(e){}
     }
     function saveState(){
       try {
         safeSet(STORAGE_KEY, JSON.stringify({
-          version: 1,
+          version: 2,
           config: {
             workspaceName: config.workspaceName,
             subtitle: config.subtitle,
             accent: config.accent,
             targetToken: config.targetToken
           },
-          missions: missions
+          missions: missions,
+          license: licenseState
         }));
       } catch(e){}
+    }
+
+    /* ================= Licensing (0-server offline verifier) =================
+       FREE : on-chain telemetry, wallet lookup, up to 3 missions.
+       PRO  : Client Self-Customize Studio, unlimited missions, JSON export/import.
+       Unlock paths: license key · ADVC Holder Pass (10,000+ ADVC) · Demo Preview Pass.
+
+       LICENSE VERIFIER — To move to production sales, replace verifyLicenseKey()
+       with your issuer's Ed25519 signature check (embed the PUBLIC key only) or a
+       serverless verification endpoint. The rest of the PRO state machine stays. */
+    function licenseChecksum(payload){
+      var h = 0x811c9dc5;
+      var s = payload + LICENSE_SALT;
+      for (var i = 0; i < s.length; i++){
+        h = (h ^ s.charCodeAt(i)) >>> 0;
+        h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+      }
+      return ("0000" + (h >>> 0).toString(16).toUpperCase()).slice(-4);
+    }
+    function normalizeLicenseKey(s){
+      return String(s || "").toUpperCase().replace(/\s+/g, "");
+    }
+    function verifyLicenseKey(key){
+      var k = normalizeLicenseKey(key);
+      var m = /^ADVC-PRO-([A-Z0-9]{4})-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(k);
+      if (!m) return { ok: false };
+      var payload = m[1] + m[2];
+      if (licenseChecksum(payload) !== m[3]) return { ok: false };
+      var isDemo = payload === "DEMO2026";
+      return { ok: true, type: isDemo ? "demo" : "license", keyId: m[3] };
+    }
+    function isPro(){
+      if (!licenseState || !licenseState.type) return false;
+      if (licenseState.expiresAt && Date.now() > licenseState.expiresAt) return false;
+      return true;
+    }
+    function planTypeName(){
+      if (!isPro()) return "";
+      var k = "plan.type." + licenseState.type;
+      return t(k) + (licenseState.keyId ? " (…" + licenseState.keyId + ")" : "");
+    }
+    function applyPlanState(){
+      var pro = isPro();
+      var free = !pro;
+      document.body.setAttribute("data-plan", pro ? "pro" : "free");
+      var badge = $("#planBadge");
+      if (badge){
+        badge.className = "plan-badge" + (pro ? " pro" : "");
+        var bk = !pro ? "plan.badge.free" : (licenseState.type === "demo" ? "plan.badge.demo" : (licenseState.type === "holder" ? "plan.badge.holder" : "plan.badge.pro"));
+        badge.textContent = t(bk);
+      }
+      var pt = $("#planTitle"); if (pt) pt.textContent = t(pro ? "plan.title.pro" : "plan.title.free");
+      var pd = $("#planDesc"); if (pd) pd.textContent = pro ? fmt(t("plan.desc.pro"), { plan: planTypeName() }) : t("plan.desc.free");
+      var pb = $("#planPrimaryBtn"); if (pb) pb.textContent = t(pro ? "plan.cta.manage" : "plan.cta.unlock");
+      var ps = $("#planSecondaryBtn"); if (ps) ps.hidden = pro;
+
+      var wrap = $("#studioWrap"), lock = $("#studioLock");
+      if (wrap) wrap.classList.toggle("locked", free);
+      if (lock) lock.hidden = !free;
+      var ctrls = $$("#studioBody input, #studioBody button");
+      for (var i = 0; i < ctrls.length; i++) ctrls[i].disabled = free;
+
+      var note = $("#missionPlanNote"); if (note) note.hidden = pro;
+      var fnote = $("#missionFreeNote"); if (fnote) fnote.textContent = fmt(t("mis.freeNote"), { max: String(MAX_FREE_MISSIONS) });
+
+      var lockables = $$(".pro-action");
+      for (var j = 0; j < lockables.length; j++){
+        if (free){ lockables[j].classList.add("is-locked"); lockables[j].setAttribute("title", t("pro.lockedTitle")); }
+        else { lockables[j].classList.remove("is-locked"); lockables[j].removeAttribute("title"); }
+      }
+
+      var cp = $("#currentPlanBox");
+      if (cp){
+        cp.hidden = !pro;
+        if (pro){
+          var dt = new Date(licenseState.activatedAt || Date.now());
+          var ds = dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2);
+          $("#currentPlanText").textContent = fmt(t("pro.current"), { plan: planTypeName(), since: ds });
+        }
+      }
+      renderWallet();
+    }
+    function activatePro(type, toastKey, keyId){
+      var st = { type: type, activatedAt: Date.now() };
+      if (keyId) st.keyId = String(keyId).slice(-4);
+      licenseState = st;
+      saveState();
+      applyPlanState();
+      closeProModal();
+      showToast(toastKey || "toast.pro.demo");
+    }
+    function deactivatePro(){
+      licenseState = null;
+      config = clone(DEFAULT_CONFIG);
+      resetArmed = false;
+      if (resetTimer){ clearTimeout(resetTimer); resetTimer = null; }
+      syncStudioInputs();
+      renderSwatches();
+      applyConfig();
+      setTokenHint("stu.token.hint", false);
+      saveState();
+      applyPlanState();
+      renderMissions();
+      renderTelemetry();
+      closeProModal();
+      showToast("pro.deactivated");
+      refreshTelemetry();
+    }
+    function syncInquiryLink(){
+      var mail = $("#inquiryMail");
+      if (!mail) return;
+      var subj = "ADVC Orchestrator PRO Inquiry — " + effectiveName();
+      var body = "Plan: PRO monthly subscription / VIP 1:1 custom setup\nWorkspace: " + effectiveName() + "\nAccent: " + config.accent + "\nSource: ADVC Orchestrator War Room";
+      mail.setAttribute("href", "mailto:flejtmvptuf@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body));
+    }
+    function openProModal(){
+      var m = $("#proModal");
+      if (!m) return;
+      modalLastFocus = document.activeElement;
+      m.hidden = false;
+      document.body.style.overflow = "hidden";
+      setMsg("license", null);
+      setMsg("inquiry", null);
+      applyPlanState();
+      syncInquiryLink();
+      var box = $("#proModalBox");
+      if (box){ try { box.focus(); } catch(e){} }
+    }
+    function closeProModal(){
+      var m = $("#proModal");
+      if (!m || m.hidden) return;
+      m.hidden = true;
+      document.body.style.overflow = "";
+      if (modalLastFocus && modalLastFocus.focus){ try { modalLastFocus.focus(); } catch(e){} }
+      modalLastFocus = null;
     }
     function exportConfig(){
       return {
@@ -1177,9 +1732,12 @@
       renderMissions();
       renderTelemetry();
       renderWallet();
+      applyPlanState();
       renderMsg("wallet");
       renderMsg("studio");
       renderMsg("mission");
+      renderMsg("license");
+      renderMsg("inquiry");
       setTokenHint(tokenHintKey, tokenHintErr);
     }
 
@@ -1197,7 +1755,7 @@
       }
     }
     function renderMsg(slot){
-      var el = slot === "wallet" ? $("#walletMsg") : (slot === "studio" ? $("#studioMsg") : $("#missionMsg"));
+      var el = slot === "wallet" ? $("#walletMsg") : (slot === "studio" ? $("#studioMsg") : (slot === "mission" ? $("#missionMsg") : (slot === "license" ? $("#licenseMsg") : $("#inquiryMsg"))));
       if (!el) return;
       var st = msgState[slot];
       if (!st){ el.textContent = ""; el.classList.remove("err"); return; }
@@ -1570,7 +2128,12 @@
     function renderWallet(){
       var box = $("#walletResult");
       if (!box) return;
-      if (!lastWallet){ box.hidden = true; return; }
+      var hb = $("#holderBanner");
+      if (!lastWallet){
+        box.hidden = true;
+        if (hb) hb.hidden = true;
+        return;
+      }
       box.hidden = false;
       $("#walletAddr").textContent = lastWallet.address;
       var scan = $("#walletScan");
@@ -1589,6 +2152,14 @@
         usdEl.textContent = "$0.00";
       } else {
         usdEl.textContent = "—";
+      }
+      var eligible = !!(lastWallet.isAdvc && lastWallet.tokNum >= HOLDER_PASS_MIN && !isPro());
+      if (hb){
+        hb.hidden = !eligible;
+        if (eligible){
+          $("#holderTitle").textContent = fmt(t("holder.title"), { min: HOLDER_PASS_MIN_TEXT });
+          $("#holderDesc").textContent = fmt(t("holder.desc"), { min: HOLDER_PASS_MIN_TEXT });
+        }
       }
     }
     async function lookupWallet(addr){
@@ -1624,7 +2195,8 @@
           pol: formatUnits(polHex, 18, 4),
           tok: formatUnits(balHex, dec, 4),
           tokNum: tokNum,
-          symbol: sym
+          symbol: sym,
+          isAdvc: isAdvc
         };
         setMsg("wallet", null);
         renderWallet();
@@ -1649,6 +2221,7 @@
       setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 1600);
     }
     function exportWorkspace(){
+      if (!isPro()){ openProModal(); return; }
       var payload = {
         app: "ADVC Orchestrator War Room",
         version: 1,
@@ -1663,6 +2236,7 @@
       showToast("msg.exported");
     }
     function exportSettings(){
+      if (!isPro()){ openProModal(); return; }
       var payload = {
         app: "ADVC Orchestrator War Room",
         version: 1,
@@ -1733,15 +2307,16 @@
       /* Hero & telemetry */
       $("#heroRefresh").addEventListener("click", function(){ refreshTelemetry(); });
       $("#refreshBtn").addEventListener("click", function(){ refreshTelemetry(); });
-      $("#exportBtn").addEventListener("click", exportWorkspace);
-      $("#importBtn").addEventListener("click", function(){ $("#importFile").click(); });
-      $("#studioExportAll").addEventListener("click", exportWorkspace);
-      $("#studioImport").addEventListener("click", function(){ $("#importFile").click(); });
+      $("#exportBtn").addEventListener("click", function(){ if (!isPro()){ openProModal(); return; } exportWorkspace(); });
+      $("#importBtn").addEventListener("click", function(){ if (!isPro()){ openProModal(); return; } $("#importFile").click(); });
+      $("#studioExportAll").addEventListener("click", function(){ if (!isPro()){ openProModal(); return; } exportWorkspace(); });
+      $("#studioImport").addEventListener("click", function(){ if (!isPro()){ openProModal(); return; } $("#importFile").click(); });
 
       $("#importFile").addEventListener("change", function(){
         var input = this;
         var file = input.files && input.files[0];
         if (!file) return;
+        if (!isPro()){ input.value = ""; openProModal(); return; }
         if (file.size > 256 * 1024){
           showToast("msg.importFail");
           setMsg("studio", "msg.importFail", null, true, 4000);
@@ -1816,6 +2391,10 @@
           inp.focus();
           return;
         }
+        if (!isPro() && missions.length >= MAX_FREE_MISSIONS){
+          setMsg("mission", "mis.freeLimit", null, true, 4200);
+          return;
+        }
         if (missions.length >= MAX_MISSIONS){
           setMsg("mission", "mis.max", null, true, 3200);
           return;
@@ -1865,13 +2444,15 @@
         showToast("mis.resetDone");
       });
 
-      /* Studio */
+      /* Studio (PRO) */
       $("#studioName").addEventListener("input", function(){
+        if (!isPro()) return;
         config.workspaceName = this.value.slice(0, 40);
         applyConfig();
         saveState();
       });
       $("#studioSub").addEventListener("input", function(){
+        if (!isPro()) return;
         config.subtitle = this.value.slice(0, 120);
         applyConfig();
         saveState();
@@ -1881,6 +2462,7 @@
         swBtns[j].addEventListener("click", function(){
           var a = this.getAttribute("data-accent-opt");
           if (ACCENTS.indexOf(a) === -1) return;
+          if (!isPro()){ openProModal(); return; }
           config.accent = a;
           applyConfig();
           renderSwatches();
@@ -1889,6 +2471,7 @@
         });
       }
       $("#studioToken").addEventListener("input", function(){
+        if (!isPro()) return;
         var v = this.value.trim();
         if (isAddress(v)){
           this.classList.remove("invalid");
@@ -1914,14 +2497,16 @@
         }
       });
       $("#studioToken").addEventListener("blur", function(){
+        if (!isPro()) return;
         if (!isAddress(this.value.trim())){
           this.classList.add("invalid");
           this.setAttribute("aria-invalid", "true");
           setTokenHint("stu.token.invalid", true);
         }
       });
-      $("#studioDownload").addEventListener("click", exportSettings);
+      $("#studioDownload").addEventListener("click", function(){ if (!isPro()){ openProModal(); return; } exportSettings(); });
       $("#studioReset").addEventListener("click", function(){
+        if (!isPro()){ openProModal(); return; }
         config = clone(DEFAULT_CONFIG);
         syncStudioInputs();
         renderSwatches();
@@ -1932,6 +2517,65 @@
         showToast("stu.reset.done");
         refreshTelemetry();
       });
+
+      /* Plan / license / PRO modal */
+      function goWalletLookup(){
+        closeProModal();
+        var sec = $("#telemetry");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        var winp = $("#walletInput");
+        if (winp) setTimeout(function(){ try { winp.focus({ preventScroll: true }); } catch(e){} }, 420);
+      }
+      function activateFromKey(){
+        var inp = $("#licenseInput");
+        var res = verifyLicenseKey(inp ? inp.value : "");
+        if (!res.ok){
+          if (inp){ inp.classList.add("invalid"); inp.setAttribute("aria-invalid", "true"); }
+          setMsg("license", "pro.license.invalid", null, true);
+          return;
+        }
+        if (inp){ inp.classList.remove("invalid"); inp.removeAttribute("aria-invalid"); }
+        setMsg("license", null);
+        activatePro(res.type, res.type === "demo" ? "toast.pro.demo" : "pro.license.activated", res.keyId);
+      }
+      $("#planPrimaryBtn").addEventListener("click", openProModal);
+      $("#planSecondaryBtn").addEventListener("click", goWalletLookup);
+      $("#missionUnlockBtn").addEventListener("click", openProModal);
+      $("#lockUnlockBtn").addEventListener("click", openProModal);
+      $("#lockDemoBtn").addEventListener("click", function(){ activatePro("demo", "toast.pro.demo"); });
+      $("#proModalClose").addEventListener("click", closeProModal);
+      $("#proModal").addEventListener("click", function(e){ if (e.target === this) closeProModal(); });
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Escape" || e.keyCode === 27){
+          var m = $("#proModal");
+          if (m && !m.hidden) closeProModal();
+        }
+      });
+      $("#demoUnlockBtn").addEventListener("click", function(){ activatePro("demo", "toast.pro.demo"); });
+      $("#licenseActivateBtn").addEventListener("click", activateFromKey);
+      $("#licenseInput").addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.keyCode === 13){ e.preventDefault(); activateFromKey(); }
+      });
+      $("#licenseInput").addEventListener("input", function(){
+        if (this.classList.contains("invalid")){
+          this.classList.remove("invalid");
+          this.removeAttribute("aria-invalid");
+          setMsg("license", null);
+        }
+      });
+      $("#deactivateBtn").addEventListener("click", deactivatePro);
+      $("#holderActivateBtn").addEventListener("click", function(){
+        if (isPro()) return;
+        if (!(lastWallet && lastWallet.isAdvc && lastWallet.tokNum >= HOLDER_PASS_MIN)) return;
+        activatePro("holder", "toast.pro.holder");
+      });
+      $("#holderGoBtn").addEventListener("click", goWalletLookup);
+      $("#inquiryKakao").addEventListener("click", function(){
+        copyText("idcool601").then(function(ok){
+          setMsg("inquiry", ok ? "pro.inquiry.copied" : "copy.fail", null, !ok, 2600);
+        });
+      });
+      $("#inquiryMail").addEventListener("click", function(){ syncInquiryLink(); });
     }
 
     /* ================= Boot ================= */
@@ -1955,6 +2599,7 @@
     setLang(detectLang());
     syncStudioInputs();
     setTokenHint("stu.token.hint", false);
+    applyPlanState();
     refreshTelemetry();
     setInterval(function(){
       if (!document.hidden && !telemetry.loading) refreshTelemetry();
